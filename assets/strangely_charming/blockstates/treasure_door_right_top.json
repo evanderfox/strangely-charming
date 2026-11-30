@@ -1,0 +1,44 @@
+{
+  "variants": {
+    "facing=east,swing=0": {
+      "model": "strangely_charming:block/treasure_door_right_top_0",
+      "y": 0
+    },
+    "facing=west,swing=0": {
+      "model": "strangely_charming:block/treasure_door_right_top_0",
+      "y": 180
+    },
+    "facing=east,swing=1": {
+      "model": "strangely_charming:block/treasure_door_right_top_1",
+      "y": 0
+    },
+    "facing=west,swing=1": {
+      "model": "strangely_charming:block/treasure_door_right_top_1",
+      "y": 180
+    },
+    "facing=east,swing=2": {
+      "model": "strangely_charming:block/treasure_door_right_top_2",
+      "y": 0
+    },
+    "facing=west,swing=2": {
+      "model": "strangely_charming:block/treasure_door_right_top_2",
+      "y": 180
+    },
+    "facing=east,swing=3": {
+      "model": "strangely_charming:block/treasure_door_right_top_3",
+      "y": 0
+    },
+    "facing=west,swing=3": {
+      "model": "strangely_charming:block/treasure_door_right_top_3",
+      "y": 180
+    },
+    "facing=east,swing=4": {
+      "model": "strangely_charming:block/treasure_door_right_top_4",
+      "y": 0
+    },
+    "facing=west,swing=4": {
+      "model": "strangely_charming:block/treasure_door_right_top_4",
+      "y": 180
+    }
+  }
+}

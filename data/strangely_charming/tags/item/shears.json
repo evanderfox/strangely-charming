@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:shears",
+    {
+      "id": "#minecraft:shears",
+      "required": false
+    },
+    {
+      "id": "#c:tools/shears",
+      "required": false
+    }
+  ]
+}

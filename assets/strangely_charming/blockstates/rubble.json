@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "strangely_charming:block/rubble",
+        "y": 0
+      },
+      {
+        "model": "strangely_charming:block/rubble",
+        "y": 90
+      },
+      {
+        "model": "strangely_charming:block/rubble",
+        "y": 180
+      },
+      {
+        "model": "strangely_charming:block/rubble",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:stone_pressure_plate",
+  "item": false,
+  "state_properties": {
+    "waterlogged": {
+      "type": "boolean"
+    }
+  },
+  "block_item": "strangely_charming:player_only_pressure_plate"
+}

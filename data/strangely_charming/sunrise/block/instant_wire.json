@@ -1,0 +1,84 @@
+{
+  "template": "minecraft:glass",
+  "item": false,
+  "block_item": "strangely_charming:rune_dust",
+  "state_properties": {
+    "power": {
+      "type": "enum",
+      "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ]
+    },
+    "dot": {
+      "type": "boolean"
+    },
+    "north": {
+      "type": "enum",
+      "values": [
+        "none",
+        "side",
+        "up"
+      ]
+    },
+    "east": {
+      "type": "enum",
+      "values": [
+        "none",
+        "side",
+        "up"
+      ]
+    },
+    "south": {
+      "type": "enum",
+      "values": [
+        "none",
+        "side",
+        "up"
+      ]
+    },
+    "west": {
+      "type": "enum",
+      "values": [
+        "none",
+        "side",
+        "up"
+      ]
+    }
+  },
+  "shapes": {
+    "default": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0.0625,
+        1
+      ]
+    ]
+  },
+  "collision_shapes": {
+    "default": []
+  },
+  "properties": {
+    "sounds": "minecraft:redstone_wire",
+    "hardness": 0,
+    "requires_tool": false,
+    "push_reaction": "POPPED"
+  }
+}

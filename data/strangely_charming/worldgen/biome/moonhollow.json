@@ -1,0 +1,59 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.soul_sand_valley.additions",
+        "tick_chance": 0.0111
+      },
+      "loop": "minecraft:ambient.soul_sand_valley.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.soul_sand_valley.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.nether.soul_sand_valley"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "spawns_by_category": {},
+      "spawn_costs": {}
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:ash"
+          },
+          "probability": 0.00625
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#38394f",
+    "minecraft:visual/sky_color": "#24243e",
+    "minecraft:visual/ambient_light_color": "#000000",
+    "minecraft:visual/cloud_color": "#0086515a",
+    "minecraft:visual/star_brightness": 0.55,
+    "minecraft:visual/sky_light_factor": 0.24,
+    "minecraft:visual/sun_angle": 180.0,
+    "minecraft:visual/moon_angle": 78.0
+  },
+  "carvers": [],
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#73dbf0",
+    "grass_color": "#8a819b",
+    "foliage_color": "#8a819b"
+  },
+  "features": [],
+  "has_precipitation": false,
+  "temperature": 2.0,
+  "spawners": {},
+  "spawn_costs": {}
+}

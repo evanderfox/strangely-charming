@@ -1,0 +1,6 @@
+{
+  "type": "strangely_charming:kiln_smelting",
+  "input": "minecraft:cobblestone",
+  "output": "minecraft:stone",
+  "cookingtime": 100
+}

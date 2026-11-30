@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "strangely_charming:block/red_briar_stage_3"
+  }
+}

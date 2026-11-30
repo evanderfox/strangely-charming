@@ -1,0 +1,22 @@
+{
+  "parent": "strangely_charming:discovery/moonhollow",
+  "display": {
+    "title": {
+      "text": "The White Halls"
+    },
+    "description": {
+      "text": "Enter the pale halls of Moonhollow."
+    },
+    "icon": {
+      "id": "minecraft:quartz_block"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

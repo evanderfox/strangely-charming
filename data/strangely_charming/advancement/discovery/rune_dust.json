@@ -1,0 +1,35 @@
+{
+  "parent": "strangely_charming:discovery/root",
+  "display": {
+    "title": {
+      "text": "Rune Dust"
+    },
+    "description": {
+      "text": "Find Rune Dust."
+    },
+    "icon": {
+      "id": "strangely_charming:rune_dust"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "strangely_charming:rune_dust"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "strangely_charming:strange_iron",
+      "strangely_charming:travel_journal/travel_journal"
+    ]
+  }
+}

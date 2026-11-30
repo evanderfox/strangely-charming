@@ -1,0 +1,39 @@
+{
+  "template": "minecraft:campfire",
+  "properties": {
+    "occludes": false
+  },
+  "shapes": {
+    "properties": [],
+    "values": {},
+    "default": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0.5,
+        1
+      ]
+    ]
+  },
+  "collision_shapes": {
+    "properties": [],
+    "values": {},
+    "default": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0.5,
+        1
+      ]
+    ]
+  },
+  "default_state": {
+    "lit": "true",
+    "signal_fire": "false",
+    "waterlogged": "false"
+  }
+}

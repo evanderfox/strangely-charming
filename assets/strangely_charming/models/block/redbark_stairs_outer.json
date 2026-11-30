@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "strangely_charming:block/redbark_planks",
+    "side": "strangely_charming:block/redbark_planks",
+    "top": "strangely_charming:block/redbark_planks"
+  }
+}

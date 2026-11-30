@@ -1,0 +1,234 @@
+{
+  "textures": {
+    "calcite": "strangely_charming:block/moonhollow_wizard_calcite",
+    "slate": "strangely_charming:block/moonhollow_wizard_slate",
+    "trim": "strangely_charming:block/moonhollow_wizard_trim",
+    "particle": "strangely_charming:block/moonhollow_wizard_calcite"
+  },
+  "elements": [
+    {
+      "from": [
+        9.4,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        6.4,
+        7.1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slate"
+        },
+        "up": {
+          "texture": "#slate"
+        },
+        "north": {
+          "texture": "#slate"
+        },
+        "south": {
+          "texture": "#slate"
+        },
+        "west": {
+          "texture": "#slate"
+        },
+        "east": {
+          "texture": "#slate"
+        }
+      }
+    },
+    {
+      "from": [
+        7.7,
+        0,
+        0
+      ],
+      "to": [
+        9.4,
+        6.4,
+        5.4
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slate"
+        },
+        "up": {
+          "texture": "#slate"
+        },
+        "north": {
+          "texture": "#slate"
+        },
+        "south": {
+          "texture": "#slate"
+        },
+        "west": {
+          "texture": "#slate"
+        },
+        "east": {
+          "texture": "#slate"
+        }
+      }
+    },
+    {
+      "from": [
+        10.2,
+        6.4,
+        0
+      ],
+      "to": [
+        16,
+        12.2,
+        6.4
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slate"
+        },
+        "up": {
+          "texture": "#slate"
+        },
+        "north": {
+          "texture": "#slate"
+        },
+        "south": {
+          "texture": "#slate"
+        },
+        "west": {
+          "texture": "#slate"
+        },
+        "east": {
+          "texture": "#slate"
+        }
+      }
+    },
+    {
+      "from": [
+        8.5,
+        6.4,
+        0
+      ],
+      "to": [
+        10.2,
+        12.2,
+        4.7
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slate"
+        },
+        "up": {
+          "texture": "#slate"
+        },
+        "north": {
+          "texture": "#slate"
+        },
+        "south": {
+          "texture": "#slate"
+        },
+        "west": {
+          "texture": "#slate"
+        },
+        "east": {
+          "texture": "#slate"
+        }
+      }
+    },
+    {
+      "from": [
+        8.5,
+        12.2,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        7.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slate"
+        },
+        "up": {
+          "texture": "#slate"
+        },
+        "north": {
+          "texture": "#slate"
+        },
+        "south": {
+          "texture": "#slate"
+        },
+        "west": {
+          "texture": "#slate"
+        },
+        "east": {
+          "texture": "#slate"
+        }
+      }
+    },
+    {
+      "from": [
+        6.8,
+        12.2,
+        0
+      ],
+      "to": [
+        8.5,
+        16,
+        5.3
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slate"
+        },
+        "up": {
+          "texture": "#slate"
+        },
+        "north": {
+          "texture": "#slate"
+        },
+        "south": {
+          "texture": "#slate"
+        },
+        "west": {
+          "texture": "#slate"
+        },
+        "east": {
+          "texture": "#slate"
+        }
+      }
+    },
+    {
+      "from": [
+        4.7,
+        11.2,
+        0
+      ],
+      "to": [
+        9.4,
+        16,
+        5.7
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slate"
+        },
+        "up": {
+          "texture": "#slate"
+        },
+        "north": {
+          "texture": "#slate"
+        },
+        "south": {
+          "texture": "#slate"
+        },
+        "west": {
+          "texture": "#slate"
+        },
+        "east": {
+          "texture": "#slate"
+        }
+      }
+    }
+  ]
+}

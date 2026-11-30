@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:lever",
+  "item": true,
+  "state_properties": {
+    "waterlogged": {
+      "type": "boolean"
+    }
+  }
+}

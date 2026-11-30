@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:nether_portal",
+  "item": false,
+  "properties": {
+    "light": 11,
+    "hardness": -1,
+    "explosion_resistance": 3600000
+  }
+}

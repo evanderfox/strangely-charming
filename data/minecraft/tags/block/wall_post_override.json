@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:cobbled_deepslate_wall",
+    "minecraft:deepslate_brick_wall",
+    "minecraft:deepslate_tile_wall",
+    "minecraft:cobblestone_wall",
+    "minecraft:diorite_wall",
+    "strangely_charming:calcite_brick_wall"
+  ]
+}

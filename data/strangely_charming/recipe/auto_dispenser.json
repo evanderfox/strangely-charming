@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "RRR",
+    "RVR",
+    "RRR"
+  ],
+  "key": {
+    "R": "strangely_charming:rune_dust",
+    "V": "minecraft:dispenser"
+  },
+  "result": {
+    "id": "strangely_charming:auto_dispenser",
+    "count": 1
+  }
+}

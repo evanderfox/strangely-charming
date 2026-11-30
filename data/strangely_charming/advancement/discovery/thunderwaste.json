@@ -1,0 +1,36 @@
+{
+  "parent": "strangely_charming:discovery/briar_fields",
+  "display": {
+    "title": {
+      "text": "Wind and Thunder"
+    },
+    "description": {
+      "text": "Find the Thunderwaste. Armor might be detrimental."
+    },
+    "icon": {
+      "id": "minecraft:lightning_rod"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "strangely_charming:outerlands",
+                "biomes": "strangely_charming:thunderwaste"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

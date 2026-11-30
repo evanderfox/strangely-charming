@@ -1,0 +1,22 @@
+{
+  "parent": "strangely_charming:discovery/roseveil_dungeon",
+  "display": {
+    "title": {
+      "text": "Enchantment Breaker"
+    },
+    "description": {
+      "text": "Defeat the Roseveil Tempest and reclaim your sanity."
+    },
+    "icon": {
+      "id": "minecraft:breeze_rod"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

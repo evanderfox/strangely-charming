@@ -1,0 +1,56 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "spawns_by_category": {
+        "monster": [
+          {
+            "type": "minecraft:zombie",
+            "weight": 25,
+            "count": 4
+          },
+          {
+            "type": "minecraft:zombie_villager",
+            "weight": 75,
+            "count": 4
+          }
+        ]
+      },
+      "spawn_costs": {}
+    },
+    "minecraft:visual/sky_color": "#233b2a",
+    "minecraft:visual/fog_color": "#3d5941",
+    "minecraft:visual/ambient_light_color": "#000000",
+    "minecraft:visual/cloud_color": "#0086515a",
+    "minecraft:visual/star_brightness": 0.55,
+    "minecraft:visual/sky_light_factor": 0.0,
+    "minecraft:visual/sun_angle": 180.0,
+    "minecraft:visual/moon_angle": 78.0
+  },
+  "carvers": [],
+  "downfall": 0.4,
+  "effects": {
+    "water_color": "#476c32",
+    "grass_color": "#617b45",
+    "foliage_color": "#617b45"
+  },
+  "features": [],
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "spawners": {
+    "monster": [
+      {
+        "type": "minecraft:zombie",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "minecraft:zombie_villager",
+        "weight": 60,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ]
+  },
+  "spawn_costs": {}
+}

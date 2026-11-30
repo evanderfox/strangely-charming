@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "strangely_charming:discovery/capstone_attempt",
+  "display": {
+    "title": {
+      "text": "That Didn't Go to Plan"
+    },
+    "description": {
+      "text": "Experience a mishap while throwing a pearl at a Runic Capstone."
+    },
+    "icon": {
+      "id": "minecraft:chorus_fruit"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  }
+}

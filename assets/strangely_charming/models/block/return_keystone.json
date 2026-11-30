@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "strangely_charming:block/temple_ashar_gem_eye",
+    "bottom": "strangely_charming:block/temple_ashlar_bricks",
+    "side": "strangely_charming:block/temple_ashlar_up_arrow"
+  }
+}

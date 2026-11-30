@@ -1,0 +1,6 @@
+{
+  "type": "strangely_charming:kiln_smelting",
+  "input": "strangely_charming:cracked_ancient_stone_column",
+  "output": "strangely_charming:ruined_ancient_stone_column",
+  "cookingtime": 100
+}

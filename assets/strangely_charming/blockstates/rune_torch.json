@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "strangely_charming:block/rune_torch__redstone_torch_off"
+    },
+    "lit=true": {
+      "model": "strangely_charming:block/rune_torch__redstone_torch"
+    }
+  }
+}

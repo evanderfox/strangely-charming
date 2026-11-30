@@ -1,0 +1,6 @@
+{
+  "type": "strangely_charming:kiln_smelting",
+  "input": "minecraft:resin_clump",
+  "output": "minecraft:resin_brick",
+  "cookingtime": 100
+}

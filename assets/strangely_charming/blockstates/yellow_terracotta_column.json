@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "strangely_charming:block/yellow_terracotta_column"
+    },
+    "axis=x": {
+      "model": "strangely_charming:block/yellow_terracotta_column",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "strangely_charming:block/yellow_terracotta_column",
+      "x": 90
+    }
+  }
+}

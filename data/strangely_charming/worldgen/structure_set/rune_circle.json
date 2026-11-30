@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "strangely_charming:rune_circle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 47,
+    "salt": 5684201
+  }
+}

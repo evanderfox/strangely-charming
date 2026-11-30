@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:mud",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "strangely_charming:red_mud"
+  }
+}

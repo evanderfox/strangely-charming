@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:mangrove_propagule",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "strangely_charming:redbark_sapling",
+    "count": 1
+  }
+}

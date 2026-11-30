@@ -1,0 +1,7 @@
+{
+  "template": "minecraft:stone_bricks",
+  "item": true,
+  "properties": {
+    "light": 15
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_redstone_torch",
+  "textures": {
+    "torch": "strangely_charming:block/rune_torch"
+  }
+}

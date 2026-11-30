@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/dispenser_vertical",
+  "textures": {
+    "front": "strangely_charming:block/auto_dispenser_front_vertical",
+    "side": "strangely_charming:block/contraption_stone"
+  }
+}

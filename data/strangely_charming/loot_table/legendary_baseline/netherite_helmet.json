@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:generic",
+  "random_sequence": "strangely_charming:legendary_baseline/netherite_helmet",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_helmet",
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": {
+              "type": "minecraft:uniform",
+              "min": 20,
+              "max": 39
+            },
+            "options": "#minecraft:on_random_loot"
+          }
+        }
+      ]
+    }
+  ]
+}

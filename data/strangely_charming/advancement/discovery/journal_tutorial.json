@@ -1,0 +1,22 @@
+{
+  "parent": "strangely_charming:discovery/journal_obtained",
+  "display": {
+    "title": {
+      "text": "Learned Adventurer"
+    },
+    "description": {
+      "text": "Complete the tutorial in the Strangely Charming Journal."
+    },
+    "icon": {
+      "id": "strangely_charming:strangely_charming_journal"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

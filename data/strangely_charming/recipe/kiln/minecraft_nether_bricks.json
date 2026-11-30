@@ -1,0 +1,6 @@
+{
+  "type": "strangely_charming:kiln_smelting",
+  "input": "minecraft:nether_bricks",
+  "output": "minecraft:cracked_nether_bricks",
+  "cookingtime": 100
+}

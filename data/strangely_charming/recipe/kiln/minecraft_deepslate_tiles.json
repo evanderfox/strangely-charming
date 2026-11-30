@@ -1,0 +1,6 @@
+{
+  "type": "strangely_charming:kiln_smelting",
+  "input": "minecraft:deepslate_tiles",
+  "output": "minecraft:cracked_deepslate_tiles",
+  "cookingtime": 100
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "strangely_charming:block/redbark_stripped",
+    "end": "strangely_charming:block/redbark_endgrain_sripped"
+  }
+}

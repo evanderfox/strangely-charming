@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "strangely_charming:rune_dust"
+  ],
+  "result": {
+    "id": "strangely_charming:rune_iron",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_post",
+  "textures": {
+    "wall": "strangely_charming:block/temple_ashlar_bricks"
+  }
+}

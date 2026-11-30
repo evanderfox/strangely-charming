@@ -1,0 +1,19 @@
+{
+  "template": "minecraft:potion",
+  "components": {
+    "minecraft:consumable": {
+      "animation": "drink",
+      "consume_seconds": 1.6,
+      "sound": "minecraft:entity.generic.drink",
+      "has_consume_particles": false,
+      "on_consume_effects": [
+        {
+          "type": "strangely_charming:greater_invisibility"
+        }
+      ]
+    },
+    "minecraft:potion_contents": {
+      "custom_color": 16185078
+    }
+  }
+}

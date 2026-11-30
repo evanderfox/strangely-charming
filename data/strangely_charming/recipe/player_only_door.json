@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "RR",
+    "RR",
+    "RR"
+  ],
+  "key": {
+    "R": "strangely_charming:redbark_planks"
+  },
+  "result": {
+    "id": "strangely_charming:player_only_door",
+    "count": 3
+  }
+}

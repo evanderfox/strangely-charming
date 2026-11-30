@@ -1,0 +1,22 @@
+{
+  "parent": "strangely_charming:discovery/moonhollow_dungeon",
+  "display": {
+    "title": {
+      "text": "Wizards Bane"
+    },
+    "description": {
+      "text": "Defeat the Pale Underwarden and claim his treasures."
+    },
+    "icon": {
+      "id": "minecraft:bow"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

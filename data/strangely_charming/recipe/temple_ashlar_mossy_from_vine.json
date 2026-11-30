@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "strangely_charming:temple_ashlar_mossy",
+    "count": 1
+  },
+  "category": "building",
+  "ingredients": [
+    "strangely_charming:temple_ashlar_bricks",
+    "minecraft:vine"
+  ]
+}

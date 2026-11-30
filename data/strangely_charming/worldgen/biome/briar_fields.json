@@ -1,0 +1,27 @@
+{
+  "attributes": {
+    "minecraft:visual/ambient_light_color": "#000000",
+    "minecraft:visual/water_fog_color": "#135a62",
+    "minecraft:visual/sky_color": "#40242c",
+    "minecraft:visual/fog_color": "#5e3640",
+    "minecraft:visual/cloud_color": "#0086515a",
+    "minecraft:visual/cloud_height": 218.0,
+    "minecraft:visual/moon_angle": 78.0,
+    "minecraft:visual/sun_angle": 180.0,
+    "minecraft:visual/star_brightness": 0.75,
+    "minecraft:visual/sky_light_factor": 0.24
+  },
+  "effects": {
+    "water_color": "#32d6cd",
+    "dry_foliage_color": "#b26d61",
+    "grass_color": "#aa4a5d",
+    "foliage_color": "#9c5157"
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "carvers": [],
+  "features": [],
+  "spawners": {},
+  "spawn_costs": {}
+}

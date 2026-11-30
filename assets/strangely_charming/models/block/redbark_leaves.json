@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "strangely_charming:block/redbark_leaves"
+  }
+}

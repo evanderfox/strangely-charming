@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "power=0": {
+      "model": "strangely_charming:block/rune_dust_block"
+    },
+    "power=15": {
+      "model": "strangely_charming:block/rune_dust_block_powered"
+    }
+  }
+}

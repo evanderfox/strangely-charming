@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "strangely_charming:splash_greater_invisibility"
+  },
+  "reagent": {
+    "item": "minecraft:dragon_breath"
+  },
+  "output": {
+    "id": "strangely_charming:lingering_greater_invisibility"
+  }
+}

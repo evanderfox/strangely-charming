@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "strangely_charming:block/temple_ashlar_bricks"
+  }
+}

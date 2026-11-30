@@ -1,0 +1,22 @@
+{
+  "parent": "strangely_charming:discovery/journal_obtained",
+  "display": {
+    "title": {
+      "text": "One bite and your dreams will come true..."
+    },
+    "description": {
+      "text": "Feed a Poison Apple to a villager. You monster!"
+    },
+    "icon": {
+      "id": "strangely_charming:poison_apple"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

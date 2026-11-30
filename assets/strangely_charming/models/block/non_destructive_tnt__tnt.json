@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "strangely_charming:block/non_destructive_tnt_side",
+    "top": "strangely_charming:block/non_destructive_tnt_top",
+    "bottom": "strangely_charming:block/non_destructive_tnt_bottom"
+  }
+}

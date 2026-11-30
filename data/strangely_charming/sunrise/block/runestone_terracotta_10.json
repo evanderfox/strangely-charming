@@ -1,0 +1,1 @@
+{"template":"minecraft:purple_glazed_terracotta","item":true,"properties":{"hardness":25,"sounds":"minecraft:glass","explosion_resistance":3600000,"requires_tool":true,"push_reaction":"IMMOVEABLE"}}

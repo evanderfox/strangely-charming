@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "strangely_charming:block/moonhollow_quartz_trunk_side"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:stone_button",
+    "strangely_charming:rune_dust"
+  ],
+  "result": {
+    "id": "strangely_charming:waterproof_stone_button",
+    "count": 1
+  }
+}

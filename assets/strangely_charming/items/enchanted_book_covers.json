@@ -1,0 +1,341 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "strangely_charming:book_cover",
+    "cases": [
+      {
+        "when": "strangely_charming:growth",
+        "model": {
+          "type": "minecraft:model",
+          "model": "strangely_charming:item/book_covers/growth"
+        }
+      },
+      {
+        "when": "strangely_charming:ice_aspect",
+        "model": {
+          "type": "minecraft:model",
+          "model": "strangely_charming:item/book_covers/ice_aspect"
+        }
+      },
+      {
+        "when": "strangely_charming:repel",
+        "model": {
+          "type": "minecraft:model",
+          "model": "strangely_charming:item/book_covers/repel"
+        }
+      },
+      {
+        "when": "strangely_charming:shulking",
+        "model": {
+          "type": "minecraft:model",
+          "model": "strangely_charming:item/book_covers/shulking"
+        }
+      },
+      {
+        "when": "minecraft:aqua_affinity",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/aqua_affinity"
+        }
+      },
+      {
+        "when": "minecraft:bane_of_arthropods",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/bane_of_arthropods"
+        }
+      },
+      {
+        "when": "minecraft:binding_curse",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/binding_curse"
+        }
+      },
+      {
+        "when": "minecraft:blast_protection",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/blast_protection"
+        }
+      },
+      {
+        "when": "minecraft:breach",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/breach"
+        }
+      },
+      {
+        "when": "minecraft:channeling",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/channeling"
+        }
+      },
+      {
+        "when": "minecraft:density",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/density"
+        }
+      },
+      {
+        "when": "minecraft:depth_strider",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/depth_strider"
+        }
+      },
+      {
+        "when": "minecraft:efficiency",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/efficiency"
+        }
+      },
+      {
+        "when": "minecraft:feather_falling",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/feather_falling"
+        }
+      },
+      {
+        "when": "minecraft:fire_aspect",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/fire_aspect"
+        }
+      },
+      {
+        "when": "minecraft:fire_protection",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/fire_protection"
+        }
+      },
+      {
+        "when": "minecraft:flame",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/flame"
+        }
+      },
+      {
+        "when": "minecraft:fortune",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/fortune"
+        }
+      },
+      {
+        "when": "minecraft:frost_walker",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/frost_walker"
+        }
+      },
+      {
+        "when": "minecraft:impaling",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/impaling"
+        }
+      },
+      {
+        "when": "minecraft:infinity",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/infinity"
+        }
+      },
+      {
+        "when": "minecraft:knockback",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/knockback"
+        }
+      },
+      {
+        "when": "minecraft:looting",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/looting"
+        }
+      },
+      {
+        "when": "minecraft:loyalty",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/loyalty"
+        }
+      },
+      {
+        "when": "minecraft:luck_of_the_sea",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/luck_of_the_sea"
+        }
+      },
+      {
+        "when": "minecraft:lunge",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/lunge"
+        }
+      },
+      {
+        "when": "minecraft:lure",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/lure"
+        }
+      },
+      {
+        "when": "minecraft:mending",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/mending"
+        }
+      },
+      {
+        "when": "minecraft:multishot",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/multishot"
+        }
+      },
+      {
+        "when": "minecraft:piercing",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/piercing"
+        }
+      },
+      {
+        "when": "minecraft:power",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/power"
+        }
+      },
+      {
+        "when": "minecraft:projectile_protection",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/projectile_protection"
+        }
+      },
+      {
+        "when": "minecraft:protection",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/protection"
+        }
+      },
+      {
+        "when": "minecraft:punch",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/punch"
+        }
+      },
+      {
+        "when": "minecraft:quick_charge",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/quick_charge"
+        }
+      },
+      {
+        "when": "minecraft:respiration",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/respiration"
+        }
+      },
+      {
+        "when": "minecraft:riptide",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/riptide"
+        }
+      },
+      {
+        "when": "minecraft:sharpness",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/sharpness"
+        }
+      },
+      {
+        "when": "minecraft:silk_touch",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/silk_touch"
+        }
+      },
+      {
+        "when": "minecraft:smite",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/smite"
+        }
+      },
+      {
+        "when": "minecraft:soul_speed",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/soul_speed"
+        }
+      },
+      {
+        "when": "minecraft:sweeping_edge",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/sweeping_edge"
+        }
+      },
+      {
+        "when": "minecraft:swift_sneak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/swift_sneak"
+        }
+      },
+      {
+        "when": "minecraft:thorns",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/thorns"
+        }
+      },
+      {
+        "when": "minecraft:unbreaking",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/unbreaking"
+        }
+      },
+      {
+        "when": "minecraft:vanishing_curse",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/vanishing_curse"
+        }
+      },
+      {
+        "when": "minecraft:wind_burst",
+        "model": {
+          "type": "minecraft:model",
+          "model": "carl:item/wind_burst"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "strangely_charming:item/book_covers/re_covered_default"
+    }
+  }
+}

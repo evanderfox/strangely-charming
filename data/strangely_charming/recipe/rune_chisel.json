@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " I",
+    "S "
+  ],
+  "key": {
+    "I": "#strangely_charming:renamed_items/rune_iron",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "strangely_charming:rune_chisel",
+    "count": 1
+  }
+}

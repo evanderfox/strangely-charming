@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,part=p000": {
+      "model": "strangely_charming:block/harpist_statue_p000",
+      "y": 0
+    },
+    "facing=east,part=p000": {
+      "model": "strangely_charming:block/harpist_statue_p000",
+      "y": 90
+    },
+    "facing=south,part=p000": {
+      "model": "strangely_charming:block/harpist_statue_p000",
+      "y": 180
+    },
+    "facing=west,part=p000": {
+      "model": "strangely_charming:block/harpist_statue_p000",
+      "y": 270
+    },
+    "facing=north,part=p010": {
+      "model": "strangely_charming:block/harpist_statue_p010",
+      "y": 0
+    },
+    "facing=east,part=p010": {
+      "model": "strangely_charming:block/harpist_statue_p010",
+      "y": 90
+    },
+    "facing=south,part=p010": {
+      "model": "strangely_charming:block/harpist_statue_p010",
+      "y": 180
+    },
+    "facing=west,part=p010": {
+      "model": "strangely_charming:block/harpist_statue_p010",
+      "y": 270
+    }
+  }
+}

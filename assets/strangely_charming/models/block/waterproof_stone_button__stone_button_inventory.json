@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/stone_button_inventory",
+  "textures": {
+    "texture": "strangely_charming:block/exact_center_chute_top"
+  }
+}

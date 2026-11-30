@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#minecraft:is_overworld",
+    "#minecraft:is_nether",
+    "minecraft:end_highlands",
+    "minecraft:end_midlands",
+    "minecraft:small_end_islands",
+    "minecraft:end_barrens"
+  ]
+}

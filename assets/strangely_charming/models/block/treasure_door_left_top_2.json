@@ -1,0 +1,51 @@
+{
+  "textures": {
+    "particle": "minecraft:block/lodestone_side",
+    "side": "minecraft:block/lodestone_side",
+    "cap": "minecraft:block/lodestone_top"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        0
+      ],
+      "to": [
+        4,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        }
+      },
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          1,
+          8,
+          0
+        ],
+        "rescale": false
+      }
+    }
+  ]
+}

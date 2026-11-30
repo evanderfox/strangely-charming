@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:redstone_wall_torch",
+  "item": false,
+  "state_properties": {
+    "waterlogged": {
+      "type": "boolean"
+    }
+  },
+  "block_item": "strangely_charming:rune_torch"
+}

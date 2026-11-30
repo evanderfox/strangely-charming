@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "strangely_charming:packed_red_mud"
+  },
+  "result": {
+    "id": "strangely_charming:temple_ashlar_bricks",
+    "count": 4
+  }
+}

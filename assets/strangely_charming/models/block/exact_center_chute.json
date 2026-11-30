@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "strangely_charming:block/exact_center_chute_side",
+    "top": "strangely_charming:block/exact_center_chute_top",
+    "bottom": "strangely_charming:block/exact_center_chute_bottom"
+  }
+}

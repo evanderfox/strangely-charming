@@ -1,0 +1,6 @@
+{
+  "type": "strangely_charming:kiln_smelting",
+  "input": "minecraft:red_sand",
+  "output": "minecraft:glass",
+  "cookingtime": 100
+}

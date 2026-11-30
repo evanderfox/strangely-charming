@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "strangely_charming:discovery/root",
+  "display": {
+    "title": {
+      "text": "An Experiment"
+    },
+    "description": {
+      "text": "Hit a Runic Capstone with an Ender Pearl or Rune Pearl."
+    },
+    "icon": {
+      "id": "minecraft:ender_pearl"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  }
+}

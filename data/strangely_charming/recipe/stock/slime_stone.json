@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SSS",
+    "SWS",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:sugar_cane",
+    "W": "minecraft:water_bucket"
+  },
+  "result": {
+    "id": "strangely_charming:crystallized_slime",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "strangely_charming:block/temple_ashlar_slab"
+    },
+    "type=double": {
+      "model": "strangely_charming:block/temple_ashlar_bricks"
+    },
+    "type=top": {
+      "model": "strangely_charming:block/temple_ashlar_slab_top"
+    }
+  }
+}

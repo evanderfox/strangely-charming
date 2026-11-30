@@ -1,0 +1,25 @@
+{
+  "textures": [
+    "minecraft:geyser_poof_01",
+    "minecraft:geyser_poof_02",
+    "minecraft:geyser_poof_03",
+    "minecraft:geyser_poof_04",
+    "minecraft:geyser_poof_05",
+    "minecraft:geyser_poof_06",
+    "minecraft:geyser_poof_07",
+    "minecraft:geyser_poof_08"
+  ],
+  "sunrise:behaviour": {
+    "lifetime": 240,
+    "size": [
+      7.0,
+      11.0
+    ],
+    "alpha": [
+      0.0,
+      0.0
+    ],
+    "gravity": 0.0,
+    "friction": 1.0
+  }
+}

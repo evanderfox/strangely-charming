@@ -1,0 +1,15 @@
+{
+  "result": {
+    "id": "strangely_charming:redbark_stairs",
+    "count": 4
+  },
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P  ",
+    "PP ",
+    "PPP"
+  ],
+  "key": {
+    "P": "strangely_charming:redbark_planks"
+  }
+}

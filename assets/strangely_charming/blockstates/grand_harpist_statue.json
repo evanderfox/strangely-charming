@@ -1,0 +1,212 @@
+{
+  "variants": {
+    "facing=north,part=p000": {
+      "model": "strangely_charming:block/grand_harpist_statue_p000",
+      "y": 0
+    },
+    "facing=east,part=p000": {
+      "model": "strangely_charming:block/grand_harpist_statue_p000",
+      "y": 90
+    },
+    "facing=south,part=p000": {
+      "model": "strangely_charming:block/grand_harpist_statue_p000",
+      "y": 180
+    },
+    "facing=west,part=p000": {
+      "model": "strangely_charming:block/grand_harpist_statue_p000",
+      "y": 270
+    },
+    "facing=north,part=p001": {
+      "model": "strangely_charming:block/grand_harpist_statue_p001",
+      "y": 0
+    },
+    "facing=east,part=p001": {
+      "model": "strangely_charming:block/grand_harpist_statue_p001",
+      "y": 90
+    },
+    "facing=south,part=p001": {
+      "model": "strangely_charming:block/grand_harpist_statue_p001",
+      "y": 180
+    },
+    "facing=west,part=p001": {
+      "model": "strangely_charming:block/grand_harpist_statue_p001",
+      "y": 270
+    },
+    "facing=north,part=p010": {
+      "model": "strangely_charming:block/grand_harpist_statue_p010",
+      "y": 0
+    },
+    "facing=east,part=p010": {
+      "model": "strangely_charming:block/grand_harpist_statue_p010",
+      "y": 90
+    },
+    "facing=south,part=p010": {
+      "model": "strangely_charming:block/grand_harpist_statue_p010",
+      "y": 180
+    },
+    "facing=west,part=p010": {
+      "model": "strangely_charming:block/grand_harpist_statue_p010",
+      "y": 270
+    },
+    "facing=north,part=p011": {
+      "model": "strangely_charming:block/grand_harpist_statue_p011",
+      "y": 0
+    },
+    "facing=east,part=p011": {
+      "model": "strangely_charming:block/grand_harpist_statue_p011",
+      "y": 90
+    },
+    "facing=south,part=p011": {
+      "model": "strangely_charming:block/grand_harpist_statue_p011",
+      "y": 180
+    },
+    "facing=west,part=p011": {
+      "model": "strangely_charming:block/grand_harpist_statue_p011",
+      "y": 270
+    },
+    "facing=north,part=p020": {
+      "model": "strangely_charming:block/grand_harpist_statue_p020",
+      "y": 0
+    },
+    "facing=east,part=p020": {
+      "model": "strangely_charming:block/grand_harpist_statue_p020",
+      "y": 90
+    },
+    "facing=south,part=p020": {
+      "model": "strangely_charming:block/grand_harpist_statue_p020",
+      "y": 180
+    },
+    "facing=west,part=p020": {
+      "model": "strangely_charming:block/grand_harpist_statue_p020",
+      "y": 270
+    },
+    "facing=north,part=p021": {
+      "model": "strangely_charming:block/grand_harpist_statue_p021",
+      "y": 0
+    },
+    "facing=east,part=p021": {
+      "model": "strangely_charming:block/grand_harpist_statue_p021",
+      "y": 90
+    },
+    "facing=south,part=p021": {
+      "model": "strangely_charming:block/grand_harpist_statue_p021",
+      "y": 180
+    },
+    "facing=west,part=p021": {
+      "model": "strangely_charming:block/grand_harpist_statue_p021",
+      "y": 270
+    },
+    "facing=north,part=p031": {
+      "model": "strangely_charming:block/grand_harpist_statue_p031",
+      "y": 0
+    },
+    "facing=east,part=p031": {
+      "model": "strangely_charming:block/grand_harpist_statue_p031",
+      "y": 90
+    },
+    "facing=south,part=p031": {
+      "model": "strangely_charming:block/grand_harpist_statue_p031",
+      "y": 180
+    },
+    "facing=west,part=p031": {
+      "model": "strangely_charming:block/grand_harpist_statue_p031",
+      "y": 270
+    },
+    "facing=north,part=p100": {
+      "model": "strangely_charming:block/grand_harpist_statue_p100",
+      "y": 0
+    },
+    "facing=east,part=p100": {
+      "model": "strangely_charming:block/grand_harpist_statue_p100",
+      "y": 90
+    },
+    "facing=south,part=p100": {
+      "model": "strangely_charming:block/grand_harpist_statue_p100",
+      "y": 180
+    },
+    "facing=west,part=p100": {
+      "model": "strangely_charming:block/grand_harpist_statue_p100",
+      "y": 270
+    },
+    "facing=north,part=p101": {
+      "model": "strangely_charming:block/grand_harpist_statue_p101",
+      "y": 0
+    },
+    "facing=east,part=p101": {
+      "model": "strangely_charming:block/grand_harpist_statue_p101",
+      "y": 90
+    },
+    "facing=south,part=p101": {
+      "model": "strangely_charming:block/grand_harpist_statue_p101",
+      "y": 180
+    },
+    "facing=west,part=p101": {
+      "model": "strangely_charming:block/grand_harpist_statue_p101",
+      "y": 270
+    },
+    "facing=north,part=p110": {
+      "model": "strangely_charming:block/grand_harpist_statue_p110",
+      "y": 0
+    },
+    "facing=east,part=p110": {
+      "model": "strangely_charming:block/grand_harpist_statue_p110",
+      "y": 90
+    },
+    "facing=south,part=p110": {
+      "model": "strangely_charming:block/grand_harpist_statue_p110",
+      "y": 180
+    },
+    "facing=west,part=p110": {
+      "model": "strangely_charming:block/grand_harpist_statue_p110",
+      "y": 270
+    },
+    "facing=north,part=p111": {
+      "model": "strangely_charming:block/grand_harpist_statue_p111",
+      "y": 0
+    },
+    "facing=east,part=p111": {
+      "model": "strangely_charming:block/grand_harpist_statue_p111",
+      "y": 90
+    },
+    "facing=south,part=p111": {
+      "model": "strangely_charming:block/grand_harpist_statue_p111",
+      "y": 180
+    },
+    "facing=west,part=p111": {
+      "model": "strangely_charming:block/grand_harpist_statue_p111",
+      "y": 270
+    },
+    "facing=north,part=p120": {
+      "model": "strangely_charming:block/grand_harpist_statue_p120",
+      "y": 0
+    },
+    "facing=east,part=p120": {
+      "model": "strangely_charming:block/grand_harpist_statue_p120",
+      "y": 90
+    },
+    "facing=south,part=p120": {
+      "model": "strangely_charming:block/grand_harpist_statue_p120",
+      "y": 180
+    },
+    "facing=west,part=p120": {
+      "model": "strangely_charming:block/grand_harpist_statue_p120",
+      "y": 270
+    },
+    "facing=north,part=p121": {
+      "model": "strangely_charming:block/grand_harpist_statue_p121",
+      "y": 0
+    },
+    "facing=east,part=p121": {
+      "model": "strangely_charming:block/grand_harpist_statue_p121",
+      "y": 90
+    },
+    "facing=south,part=p121": {
+      "model": "strangely_charming:block/grand_harpist_statue_p121",
+      "y": 180
+    },
+    "facing=west,part=p121": {
+      "model": "strangely_charming:block/grand_harpist_statue_p121",
+      "y": 270
+    }
+  }
+}

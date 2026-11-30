@@ -1,0 +1,7 @@
+{
+  "template": "minecraft:magma_block",
+  "item": true,
+  "properties": {
+    "light": 15
+  }
+}

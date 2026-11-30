@@ -1,0 +1,10 @@
+{
+  "comparator_output": 2,
+  "description": {
+    "translate": "jukebox_song.strangely_charming.beneath"
+  },
+  "length_in_seconds": 198.545,
+  "sound_event": {
+    "sound_id": "strangely_charming:music_disc.beneath"
+  }
+}

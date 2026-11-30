@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "strangely_charming:block/player_only_pressure_plate__stone_pressure_plate"
+    },
+    "powered=true": {
+      "model": "strangely_charming:block/player_only_pressure_plate__stone_pressure_plate_down"
+    }
+  }
+}

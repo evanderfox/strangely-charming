@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "R",
+    "S"
+  ],
+  "key": {
+    "R": "strangely_charming:rune_dust",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "strangely_charming:rune_torch",
+    "count": 1
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "template": "minecraft:bedrock",
+  "item": false,
+  "properties": {
+    "hardness": -1,
+    "explosion_resistance": 3600000,
+    "push_reaction": "IMMOVEABLE",
+    "occludes": false,
+    "sounds": "minecraft:lodestone"
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "east",
+        "west"
+      ]
+    },
+    "swing": {
+      "type": "enum",
+      "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  },
+  "shapes": {
+    "properties": [
+      "facing",
+      "swing"
+    ],
+    "values": {
+      "east,4": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0.1875
+        ]
+      ],
+      "west,4": [
+        [
+          0,
+          0,
+          0.8125,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "default": [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "collision_shapes": {
+    "properties": [
+      "facing",
+      "swing"
+    ],
+    "values": {
+      "east,4": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0.1875
+        ]
+      ],
+      "west,4": [
+        [
+          0,
+          0,
+          0.8125,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "default": [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    ]
+  }
+}

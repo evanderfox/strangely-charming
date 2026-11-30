@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "strangely_charming:block/temple_ashlar_bricks"
+  }
+}

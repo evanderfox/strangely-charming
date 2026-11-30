@@ -1,0 +1,22 @@
+{
+  "parent": "strangely_charming:discovery/capstone_attempt",
+  "display": {
+    "title": {
+      "text": "Rune Master"
+    },
+    "description": {
+      "text": "Learn all 26 Strangely Charming runes."
+    },
+    "icon": {
+      "id": "strangely_charming:rune_pearl"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

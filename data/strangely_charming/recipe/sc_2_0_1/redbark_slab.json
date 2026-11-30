@@ -1,0 +1,13 @@
+{
+  "result": {
+    "id": "strangely_charming:redbark_slab",
+    "count": 6
+  },
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "strangely_charming:redbark_planks"
+  }
+}

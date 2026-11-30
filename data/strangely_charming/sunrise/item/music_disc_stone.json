@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:music_disc_13",
+  "max_stack_size": 1,
+  "rarity": "rare",
+  "components": {
+    "minecraft:item_name": {
+      "translate": "item.strangely_charming.music_disc_stone"
+    },
+    "minecraft:jukebox_playable": "strangely_charming:stone"
+  }
+}

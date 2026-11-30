@@ -1,0 +1,22 @@
+{
+  "parent": "strangely_charming:discovery/roseveil",
+  "display": {
+    "title": {
+      "text": "Mind Trap"
+    },
+    "description": {
+      "text": "Enter the illusory dungeon."
+    },
+    "icon": {
+      "id": "minecraft:obsidian"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

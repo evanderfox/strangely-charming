@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "strangely_charming:block/temple_ashlar_pillar"
+    },
+    "axis=x": {
+      "model": "strangely_charming:block/temple_ashlar_pillar",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "strangely_charming:block/temple_ashlar_pillar",
+      "x": 90
+    }
+  }
+}

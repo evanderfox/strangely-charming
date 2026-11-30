@@ -1,0 +1,45 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.cherry_grove"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "spawns_by_category": {},
+      "spawn_costs": {}
+    },
+    "minecraft:visual/sky_color": "#74465e",
+    "minecraft:visual/water_fog_color": "#5db7ef",
+    "minecraft:visual/fog_color": "#b785a2",
+    "minecraft:visual/ambient_light_color": "#66606a",
+    "minecraft:visual/cloud_color": "#0086515a",
+    "minecraft:visual/star_brightness": 0.0,
+    "minecraft:visual/sky_light_factor": 1.0,
+    "minecraft:visual/sun_angle": 180.0,
+    "minecraft:visual/moon_angle": 180.0
+  },
+  "carvers": [],
+  "downfall": 0.8,
+  "effects": {
+    "foliage_color": "#ffdbe8",
+    "grass_color": "#ffdbe8",
+    "water_color": "#e0a3bd"
+  },
+  "features": [],
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "spawners": {
+    "monster": [
+      {
+        "type": "minecraft:zombie_villager",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
+  "spawn_costs": {}
+}

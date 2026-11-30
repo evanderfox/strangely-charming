@@ -1,0 +1,6 @@
+{
+  "type": "strangely_charming:kiln_smelting",
+  "input": "minecraft:polished_blackstone_bricks",
+  "output": "minecraft:cracked_polished_blackstone_bricks",
+  "cookingtime": 100
+}

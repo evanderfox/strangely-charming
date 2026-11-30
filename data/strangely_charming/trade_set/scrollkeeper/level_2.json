@@ -1,0 +1,8 @@
+{
+  "amount": 3,
+  "trades": [
+    "strangely_charming:scrollkeeper/scroll_sealed_apprentice",
+    "strangely_charming:scrollkeeper/rune_dust"
+  ],
+  "random_sequence": "strangely_charming:trade_set/scrollkeeper/level_2"
+}

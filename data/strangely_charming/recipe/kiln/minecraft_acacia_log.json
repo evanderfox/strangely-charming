@@ -1,0 +1,6 @@
+{
+  "type": "strangely_charming:kiln_smelting",
+  "input": "minecraft:acacia_log",
+  "output": "minecraft:charcoal",
+  "cookingtime": 100
+}

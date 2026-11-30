@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "strangely_charming:block/temple_ashlar_bricks",
+    "side": "strangely_charming:block/temple_ashlar_bricks",
+    "top": "strangely_charming:block/temple_ashlar_bricks"
+  }
+}

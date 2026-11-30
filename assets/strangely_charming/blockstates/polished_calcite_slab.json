@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "strangely_charming:block/polished_calcite_slab"
+    },
+    "type=double": {
+      "model": "strangely_charming:block/polished_calcite"
+    },
+    "type=top": {
+      "model": "strangely_charming:block/polished_calcite_slab_top"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "template": "minecraft:tnt",
+  "item": true,
+  "state_properties": {}
+}

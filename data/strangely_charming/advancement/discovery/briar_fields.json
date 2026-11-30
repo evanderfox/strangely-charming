@@ -1,0 +1,35 @@
+{
+  "parent": "strangely_charming:discovery/moonstones",
+  "display": {
+    "title": {
+      "text": "Outerlander"
+    },
+    "description": {
+      "text": "Enter the Outerlands. Bring an Elytra!"
+    },
+    "icon": {
+      "id": "minecraft:elytra"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "strangely_charming:outerlands"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

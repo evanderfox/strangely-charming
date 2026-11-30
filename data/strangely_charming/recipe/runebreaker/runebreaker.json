@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "DDD",
+    "DSD",
+    " S "
+  ],
+  "key": {
+    "D": "#strangely_charming:renamed_items/rune_iron",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "strangely_charming:runebreaker",
+    "count": 1
+  }
+}

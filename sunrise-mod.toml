@@ -1,0 +1,1145 @@
+
+id = "strangely_charming"
+name = "Strangely Charming"
+version = "1.0.1"
+side = "both"
+api = "0.2"
+capabilities = ["registries"]
+
+namespaces = ["carl", "charmonium"]
+license = "MIT AND CC-BY-NC-ND-4.0 AND CC0-1.0 AND LicenseRef-Sunrise"
+
+
+[native]
+game = "26.3"
+sunrise = "ba1f24e4ad41246b558230aa665539dc768b1287"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+
+[[native.mixin]]
+id = "moonstone_creeper_defuse"
+target = "sunrise_client::game::creatures::Game::tick_creature_entities"
+kind = "HEAD"
+helper = "src/mechanics/native/moonstone_creeper.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.module]]
+id = "mechanics_redstone_solver"
+file = "crates/sunrise-client/src/game.rs"
+name = "mechanics_redstone"
+source = "src/mechanics/native/redstone.rs"
+
+[[native.mixin]]
+id = "mechanics_changed"
+target = "sunrise_client::game::level_access::<GameLevel as LevelAccess>::observe_block_changed"
+kind = "HEAD"
+helper = "src/mechanics/native/changed_state.rs"
+bindings = [
+    { name = "level", ty = "&GameLevel<'_>", value = "self" },
+    { name = "pos", ty = "BlockPos", value = "pos" },
+    { name = "old", ty = "BlockStateId", value = "old" },
+    { name = "new", ty = "BlockStateId", value = "new" },
+]
+
+[[native.mixin]]
+id = "mechanics_neighbor"
+target = "sunrise_client::game::level_access::<GameLevel as LevelAccess>::observe_neighbor_changed"
+kind = "HEAD"
+helper = "src/mechanics/native/changed.rs"
+bindings = [
+    { name = "level", ty = "&GameLevel<'_>", value = "self" },
+    { name = "pos", ty = "BlockPos", value = "pos" },
+]
+
+[[native.mixin]]
+id = "mechanics_signal"
+target = "sunrise_client::game::level_access::<GameLevel as LevelAccess>::adjust_signal"
+kind = "RETURN"
+helper = "src/mechanics/native/signal.rs"
+bindings = [
+    { name = "level", ty = "&GameLevel<'_>", value = "self" },
+    { name = "pos", ty = "BlockPos", value = "pos" },
+    { name = "state", ty = "BlockStateId", value = "state" },
+    { name = "direction", ty = "Direction", value = "direction" },
+    { name = "direct", ty = "bool", value = "direct" },
+    { name = "vanilla", ty = "i32", value = "$value" },
+]
+
+[[native.mixin]]
+id = "mechanics_settle"
+target = "sunrise_client::game::spill::Game::flush_spill"
+kind = "HEAD"
+helper = "src/mechanics/native/settle.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "mechanics_mob_player_view"
+target = "sunrise_client::game::creatures::Game::player_view"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/player_view.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "self" }]
+
+[[native.mixin]]
+id = "mechanics_dragon_player_view"
+target = "sunrise_client::game::dragon::Game::fight_players"
+kind = "RETURN"
+helper = "src/mechanics/native/dragon_view.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "players", ty = "Vec<FightPlayer>", value = "$value" },
+]
+
+[[native.mixin]]
+id = "mechanics_render_player"
+target = "sunrise_client::game::native_hooks::render_player_pre::Game::native_render_player_pre"
+kind = "HEAD"
+helper = "src/mechanics/native/render_player.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "player", ty = "&MobRender<'_>", value = "player" },
+    { name = "who", ty = "&PlayerRender<'_>", value = "who" },
+    { name = "canceled", ty = "&mut bool", value = "canceled" },
+]
+
+[[native.mixin]]
+id = "mechanics_dragon_combat_view"
+target = "sunrise_client::game::dragon::Game::tick_phase"
+kind = "HEAD"
+helper = "src/mechanics/native/dragon_phase.rs"
+
+[[native.mixin]]
+id = "mechanics_signal_source"
+target = "sunrise_client::game::level_access::<GameLevel as LevelAccess>::adjust_signal_source"
+kind = "RETURN"
+helper = "src/mechanics/native/signal_source.rs"
+bindings = [
+    { name = "level", ty = "&GameLevel<'_>", value = "self" },
+    { name = "state", ty = "BlockStateId", value = "state" },
+    { name = "vanilla", ty = "bool", value = "$value" },
+]
+
+[[native.mixin]]
+id = "mechanics_rune_dust_particles"
+target = "sunrise_client::game::render_tick::Game::tick_particles"
+kind = "HEAD"
+helper = "src/mechanics/native/rune_dust_particles.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "mechanics_player_plate"
+target = "sunrise_client::game::level_access::<GameLevel as LevelAccess>::count_entities"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/plate.rs"
+bindings = [
+    { name = "level", ty = "&GameLevel<'_>", value = "self" },
+    { name = "area", ty = "Aabb", value = "area" },
+]
+
+[[native.mixin]]
+id = "mechanics_inventory_tick"
+target = "sunrise_client::game::native_hooks::block_entity_tick::Game::tick_mod_block_entity_loaded"
+kind = "HEAD"
+helper = "src/mechanics/native/machine_tick.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "pos", ty = "Pos", value = "pos" },
+]
+
+[[native.mixin]]
+id = "mechanics_prime_mark"
+target = "sunrise_client::game::level_access::<GameLevel as LevelAccess>::emit"
+kind = "HEAD"
+helper = "src/mechanics/native/prime_mark.rs"
+bindings = [
+    { name = "level", ty = "&GameLevel<'_>", value = "self" },
+    { name = "event", ty = "&LevelEvent", value = "&event" },
+]
+
+[[native.mixin]]
+id = "mechanics_primed_tnt"
+target = "sunrise_client::game::tnt::Game::add_primed_tnt"
+kind = "RETURN"
+helper = "src/mechanics/native/prime_tnt.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "pos", ty = "BlockPos", value = "pos" },
+    { name = "rot", ty = "f64", value = "rot" },
+    { name = "_result", ty = "()", value = "$value" },
+]
+
+[[native.mixin]]
+id = "mechanics_safe_fuse"
+target = "sunrise_client::game::tnt::Game::tick_one_tnt"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/safe_fuse.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "index", ty = "usize", value = "i" },
+    { name = "entities", ty = "&[Aabb]", value = "entities" },
+]
+
+[[native.mixin]]
+id = "mechanics_safe_detonate"
+target = "sunrise_client::game::native_hooks::explosion_detonate::Game::native_explosion_detonate"
+kind = "HEAD"
+helper = "src/mechanics/native/safe_detonate.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "blocks", ty = "&mut Vec<[i32; 3]>", value = "blocks" },
+    { name = "entities", ty = "&mut Vec<mod_api::EntityRef>", value = "entities" },
+]
+
+[[native.mixin]]
+id = "mechanics_safe_ignite"
+target = "sunrise_client::game::tnt::Game::ignite_tnt"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/safe_ignite.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "stack", ty = "&ItemStack", value = "stack" },
+]
+
+[[native.mixin]]
+id = "mechanics_harvest_hive"
+target = "sunrise_client::game::beehives::Game::tick_beehive"
+kind = "HEAD"
+helper = "src/mechanics/native/harvest_hive.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "key", ty = "(i32, i32, i32)", value = "key" },
+]
+
+[[native.mixin]]
+id = "mechanics_hive_client_container"
+target = "sunrise_client::game::native_hooks::base::Game::native_block_entity_container"
+kind = "RETURN"
+helper = "src/mechanics/native/hive_client_container.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "block", ty = "&str", value = "block" },
+    { name = "container", ty = "&mut Option<ModContainer>", value = "container" },
+    { name = "_result", ty = "()", value = "$value" },
+]
+
+[[native.mixin]]
+id = "mechanics_waterproof_target"
+target = "sunrise_client::game::buckets::Game::bucket_target"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/bucket_target.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "content", ty = "BucketContent", value = "content" },
+    { name = "hit", ty = "&Hit", value = "hit" },
+]
+
+[[native.mixin]]
+id = "mechanics_waterproof_fill"
+target = "sunrise_client::game::bucket_empty::Game::player_empty_contents"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/bucket_waterlog.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "stack", ty = "&ItemStack", value = "stack" },
+    { name = "target", ty = "[i32; 3]", value = "target" },
+    { name = "hit", ty = "&Hit", value = "hit" },
+]
+
+[[native.mixin]]
+id = "mechanics_waterproof_click"
+target = "sunrise_client::game::native_hooks::base::Game::native_right_click_block"
+kind = "HEAD"
+helper = "src/mechanics/native/waterproof_click.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "click", ty = "&BlockClick<'_>", value = "click" },
+    { name = "use_block", ty = "&mut TriState", value = "use_block" },
+]
+
+[[native.mixin]]
+id = "mechanics_chain_tnt"
+target = "sunrise_client::game::native_hooks::on_block_exploded::Game::notify_block_exploded"
+kind = "HEAD"
+helper = "src/mechanics/native/chain_tnt.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "pos", ty = "[i32; 3]", value = "pos" },
+    { name = "state", ty = "BlockStateId", value = "state" },
+]
+
+[[native.mixin]]
+id = "mechanics_chain_loot"
+target = "sunrise_client::game::native_hooks::can_drop_from_explosion::Game::part_drops_from_explosion"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/chain_loot.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "state", ty = "BlockStateId", value = "state" },
+]
+
+[[native.mixin]]
+id = "mechanics_prime_event"
+target = "sunrise_client::game::tnt::Game::prime_tnt_event"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/prime_event.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "pos", ty = "BlockPos", value = "pos" },
+    { name = "rot", ty = "f64", value = "rot" },
+]
+
+[[native.mixin]]
+id = "mechanics_wire_shape"
+target = "sunrise_client::game::level_access::<GameLevel as LevelAccess>::before_update_shape"
+kind = "HEAD"
+helper = "src/mechanics/native/wire_shape.rs"
+bindings = [
+    { name = "level", ty = "&GameLevel<'_>", value = "self" },
+    { name = "pos", ty = "BlockPos", value = "pos" },
+    { name = "state", ty = "BlockStateId", value = "state" },
+    { name = "direction", ty = "Direction", value = "direction" },
+    { name = "new", ty = "&mut Option<BlockStateId>", value = "new" },
+]
+
+[[native.mixin]]
+id = "mechanics_wire_connect"
+target = "sunrise_client::game::level_access::<GameLevel as LevelAccess>::adjust_should_redstone_wire_connect_to"
+kind = "RETURN"
+helper = "src/mechanics/native/wire_connect.rs"
+bindings = [
+    { name = "level", ty = "&GameLevel<'_>", value = "self" },
+    { name = "state", ty = "BlockStateId", value = "state" },
+    { name = "vanilla", ty = "bool", value = "$value" },
+]
+
+[[native.mixin]]
+id = "mechanics_wire_connection_hook"
+target = "sunrise_client::game::level_access::<GameLevel as LevelAccess>::has_redstone_wire_connection_hook"
+kind = "RETURN"
+helper = "src/mechanics/native/wire_connection_hook.rs"
+bindings = [
+    { name = "_vanilla", ty = "bool", value = "$value" },
+]
+
+[[native.mixin]]
+id = "mechanics_wire_click"
+target = "sunrise_client::game::native_hooks::base::Game::native_right_click_block"
+kind = "HEAD"
+helper = "src/mechanics/native/wire_click.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "click", ty = "&BlockClick<'_>", value = "click" },
+    { name = "cancellation_result", ty = "&mut mod_api::InteractionResult", value = "cancellation_result" },
+    { name = "canceled", ty = "&mut bool", value = "canceled" },
+]
+
+[[native.mixin]]
+id = "mechanics_golem_buttons"
+target = "sunrise_client::game::block_ticks::Game::tick_blocks"
+kind = "HEAD"
+helper = "src/mechanics/native/golem_buttons.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "mechanics_primed_tnt_render_id"
+target = "sunrise_client::game::tnt::Game::tnt_geometry"
+kind = "MODIFY_ARG"
+selector = "self.mark_motion"
+argument = 1
+require = 1
+ordinal = 0
+helper = "src/mechanics/native/tnt_render_id.rs"
+bindings = [{ name = "key", ty = "u64", value = "$value" }]
+
+[[native.mixin]]
+id = "mechanics_primed_tnt_sprites"
+target = "sunrise_client::game::tnt::Game::tnt_geometry"
+kind = "MODIFY_ARG"
+selector = "faces.into_iter().zip"
+argument = 0
+require = 1
+ordinal = 0
+helper = "src/mechanics/native/tnt_sprites.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "vanilla", ty = "[Option<sunrise_client::hud::Rect>; 6]", value = "$value" },
+]
+
+[[native.mixin]]
+id = "sc_rune_pearl_lan"
+target = "sunrise_client::game::lan_entities::Game::lan_projectile_states"
+kind = "RETURN"
+helper = "src/mixins/rune_pearl_lan.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "states", ty = "&mut States", value = "&mut *out" },
+    { name = "_result", ty = "()", value = "$value" },
+]
+
+[[native.mixin]]
+id = "mechanics_primed_tnt_remote_state"
+target = "sunrise_client::game::remote_projectiles::Game::remote_projectile_data"
+kind = "HEAD"
+helper = "src/mechanics/native/tnt_remote_state.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "id", ty = "i32", value = "id" },
+    { name = "values", ty = "&[(u8, i32, Value)]", value = "values" },
+]
+
+[[native.mixin]]
+id = "mechanics_hive_menu_close"
+target = "sunrise_client::game::native_menu_places::Game::menu_places_closed"
+kind = "HEAD"
+helper = "src/mechanics/native/hive_menu_close.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "uuid", ty = "u128", value = "uuid" },
+    { name = "window", ty = "i32", value = "window" },
+]
+
+[[native.mixin]]
+id = "mechanics_hive_menu_refresh"
+target = "sunrise_client::game::beehives::Game::tick_beehive"
+kind = "RETURN"
+helper = "src/mechanics/native/hive_menu_refresh.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "key", ty = "(i32, i32, i32)", value = "key" },
+    { name = "_result", ty = "()", value = "$value" },
+]
+
+[[native.mixin]]
+id = "mechanics_hive_view_kind"
+target = "sunrise_client::game::native_entity_kind::Game::native_entity_kind_key"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/hive_view_kind.rs"
+bindings = [{ name = "target", ty = "Target", value = "target" }]
+
+[[native.mixin]]
+id = "mechanics_hive_menu_finish_open"
+target = "sunrise_client::game::lan_actions::effects::Game::guest_use_sounds"
+kind = "HEAD"
+helper = "src/mechanics/native/hive_menu_finish_open.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "mechanics_rune_switch_server_sound"
+target = "sunrise_client::game::lan_actions::effects::Game::guest_use_sounds"
+kind = "HEAD"
+helper = "src/mechanics/native/switch_server_sound.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "heard", ty = "usize", value = "heard" },
+]
+
+[[native.mixin]]
+id = "mechanics_hive_inventory_click"
+target = "sunrise_client::game::lan_actions::hub_click::Game::lan_hub_click"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/hive_inventory_click.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "conn", ty = "u32", value = "conn" },
+    { name = "packet", ty = "&play::ContainerClick", value = "p" },
+]
+
+[[native.mixin]]
+id = "mechanics_remote_inventory_use"
+target = "sunrise_client::game::remote::r#use::Game::remote_block_template"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/remote_inventory_use.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "hit", ty = "&super::Hit", value = "hit" },
+]
+
+[[native.mixin]]
+id = "quest_pause"
+target = "sunrise_client::game::pointer_capture::Game::pauses_game"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/quest_pause.rs"
+bindings = [{name = "game", ty = "&Game<'_>", value = "self"}]
+
+[[native.mixin]]
+id = "fixed_tooltip_frame"
+target = "sunrise_client::game::stations::Game::tooltip_box"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/fixed_tooltip_frame.rs"
+bindings = [
+    {name = "game", ty = "&Game<'_>", value = "&*self"},
+    {name = "batch", ty = "&mut HudBatch", value = "batch"},
+    {name = "stack", ty = "Option<&ItemStack>", value = "stack"},
+    {name = "x", ty = "f32", value = "x"},
+    {name = "y", ty = "f32", value = "y"},
+    {name = "w", ty = "f32", value = "w"},
+    {name = "h", ty = "f32", value = "h"},
+]
+
+
+[[native.mixin]]
+id = "creative_legacy_ungrouped"
+target = "sunrise_client::game::native_hooks::build_creative_mode_tab_contents::Game::reset_creative_contents"
+kind = "HEAD"
+helper = "src/mechanics/native/creative_ungrouped.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "inscription_escape"
+target = "sunrise_client::game::play_keys::Game::immediate_key_pressed"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/inscription_escape.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "key", ty = "KeyCode", value = "key" },
+]
+
+[[native.mixin]]
+id = "fullbright_hotkey"
+target = "sunrise_client::game::options::Game::hold_fullbright"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/fullbright.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "grave_death_slots"
+target = "sunrise_client::game::item_entities::Game::drop_inventory"
+kind = "HEAD"
+helper = "src/mixins/grave_death_slots.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "dying", ty = "&creatures::DyingDrops<'_>", value = "dying" },
+]
+
+[[native.mixin]]
+id = "grave_without_source"
+target = "sunrise_client::game::item_entities::Game::drop_inventory"
+kind = "BEFORE_CALL"
+selector = "self.apply_equipment"
+require = 1
+ordinal = 0
+helper = "src/mixins/grave_without_source.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "at", ty = "[f64; 3]", value = "at" },
+    { name = "dying", ty = "&creatures::DyingDrops<'_>", value = "dying" },
+    { name = "stacks", ty = "&mut Vec<ItemStack>", value = "$local_mut:stacks:0" },
+]
+
+[[native.mixin]]
+id = "share_item_key"
+target = "sunrise_client::game::native_hooks::Game::screen_key_pressed_on"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/share_item_key.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "key", ty = "KeyCode", value = "key" },
+    { name = "repeat", ty = "bool", value = "repeat" },
+]
+
+[[native.mixin]]
+id = "gazetteer_allocate_map"
+target = "sunrise_client::game::native_level_refs::Game::level_set_map_data"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/gazetteer_map_allocate.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "level", ty = "LevelRef", value = "level" },
+    { name = "id", ty = "i32", value = "id" },
+    { name = "colors", ty = "&[u8]", value = "colors" },
+]
+
+[[native.mixin]]
+id = "poison_apple_conversion"
+target = "sunrise_client::game::native_hooks::base::Game::native_entity_interact"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/poison_apple.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "hand", ty = "Hand", value = "hand" },
+    { name = "entity", ty = "i32", value = "entity" },
+    { name = "kind", ty = "&str", value = "kind" },
+    { name = "stack", ty = "Option<&ItemStack>", value = "stack" },
+    { name = "result", ty = "&mut Option<mod_api::InteractionResult>", value = "result" },
+]
+
+[[native.mixin]]
+id = "table_saw_claim_preview"
+target = "sunrise_client::game::native_hooks::Game::native_screen_press"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/table_saw_result_click.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "right", ty = "bool", value = "right" },
+]
+
+[[native.module]]
+id = "ears_skin_geometry"
+file = "crates/sunrise-client/src/game/interface/perspective.rs"
+name = "sc_skin_geometry"
+source = "src/native/ears/geometry.rs"
+
+[[native.module]]
+id = "ears_skin_atlas"
+file = "crates/sunrise-client/src/game/network/remote/mod.rs"
+name = "sc_skin_atlas"
+source = "src/native/ears/atlas.rs"
+
+[[native.mixin]]
+id = "ears_skin_upload"
+fingerprint = "5063b0509431d94a0c34d466a943acd6f98d2e316dd10df1e072cfec6f57d313"
+target = "sunrise_client::game::remote::skin::Game::store_skin"
+kind = "OVERWRITE"
+helper = "src/native/ears/upload.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "location", ty = "String", value = "location" },
+    { name = "rgba", ty = "Vec<u8>", value = "rgba" },
+]
+
+[[native.mixin]]
+id = "ears_skin_residency"
+target = "sunrise_client::game::remote::skin::Game::again_skin"
+kind = "HEAD"
+helper = "src/native/ears/residency.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "location", ty = "&str", value = "location" },
+]
+
+[[native.mixin]]
+id = "ears_skin_extras_upload"
+target = "sunrise_client::game::scoreboard::Game::flush_skin_slots"
+kind = "HEAD"
+helper = "src/native/ears/flush.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "ears_skin_features"
+target = "sunrise_client::game::perspective::Game::player_ears_geometry"
+kind = "HEAD"
+helper = "src/native/ears/render.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "mob", ty = "&Mob", value = "m" },
+    { name = "partial", ty = "f32", value = "partial" },
+    { name = "camera", ty = "glam::DVec3", value = "camera" },
+    { name = "light", ty = "u32", value = "light" },
+    { name = "out", ty = "&mut Vec<sunrise_client_render::render_geometry::Vertex>", value = "&mut *out" },
+]
+
+[[native.mixin]]
+id = "ears_skin_cape"
+target = "sunrise_client::game::perspective::Game::player_cape_geometry"
+kind = "HEAD"
+cancellable = true
+helper = "src/native/ears/cape.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "mob", ty = "&Mob", value = "m" },
+]
+
+[[native.mixin]]
+id = "ears_offline_skin_upload"
+target = "sunrise_client::game::perspective::Game::tick_player_model"
+kind = "HEAD"
+helper = "src/native/ears/after_upload.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "ears_skin_arm"
+target = "sunrise_client::game::frame_geometry::Game::first_person_arm"
+kind = "AFTER_CALL"
+selector = "self.submit_first_person_arm"
+result = "()"
+ordinal = 0
+require = 1
+helper = "src/native/ears/arm.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "left", ty = "bool", value = "left" },
+    { name = "base", ty = "glam::Mat4", value = "m" },
+    { name = "light", ty = "u32", value = "light" },
+    { name = "out", ty = "&mut Vec<Vertex>", value = "&mut *out" },
+]
+
+[[native.mixin]]
+id = "greater_paper_doll"
+target = "sunrise_client::game::perspective::Game::draw_player_preview"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/greater_paper_doll.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "self" }]
+
+[[native.mixin]]
+id = "greater_effect_icon"
+target = "sunrise_client::game::potions::Game::draw_effect_icons"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/greater_effect_icon.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "batch", ty = "&mut HudBatch", value = "batch" },
+]
+
+[[native.mixin]]
+id = "greater_effect_panel"
+target = "sunrise_client::game::potions::Game::draw_inventory_effects"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/greater_effect_panel.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "batch", ty = "&mut HudBatch", value = "batch" },
+    { name = "origin", ty = "(f32, f32)", value = "origin" },
+    { name = "image_width", ty = "i32", value = "image_width" },
+]
+
+[[native.mixin]]
+id = "poison_apple_no_sun_fire"
+target = "sunrise_client::game::level_tick::Game::tick_mobs"
+kind = "HEAD"
+helper = "src/mixins/poison_apple_sun.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.module]]
+id = "desk_block_cosmetics"
+file = "crates/sunrise-client/src/game.rs"
+name = "desk_block_cosmetics"
+source = "src/desk_block_cosmetics/storage.rs"
+
+[[native.mixin]]
+id = "desk_block_placed"
+target = "sunrise_client::game::native_hooks::on_block_placed_by::Game::block_item_placed"
+kind = "HEAD"
+helper = "src/desk_block_cosmetics/placed.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "stack", ty = "&ItemStack", value = "stack" },
+    { name = "ctx", ty = "&PlacementContext", value = "ctx" },
+]
+
+[[native.mixin]]
+id = "desk_block_changed"
+target = "sunrise_client::game::level_access::<GameLevel as LevelAccess>::set_raw"
+kind = "HEAD"
+helper = "src/desk_block_cosmetics/changed.rs"
+bindings = [
+    { name = "level", ty = "&mut GameLevel<'_>", value = "&mut *self" },
+    { name = "pos", ty = "BlockPos", value = "pos" },
+    { name = "state", ty = "BlockStateId", value = "state" },
+]
+
+[[native.mixin]]
+id = "desk_block_drops"
+fingerprint = "0f4209359ea4e29216e052c1c275fad7a1e8641d756f49d13798b3bc737a6675"
+target = "sunrise_client::game::spill::GameLevel::block_dropped"
+kind = "OVERWRITE"
+helper = "src/desk_block_cosmetics/drops.rs"
+bindings = [
+    { name = "level", ty = "&mut GameLevel<'_>", value = "&mut *self" },
+    { name = "pos", ty = "BlockPos", value = "pos" },
+    { name = "state", ty = "BlockStateId", value = "state" },
+    { name = "breaker", ty = "Option<u128>", value = "breaker" },
+    { name = "tool", ty = "Option<&ItemStack>", value = "tool" },
+    { name = "block_entity", ty = "BlockDropEntity<'_>", value = "block_entity" },
+    { name = "stacks", ty = "Vec<ItemStack>", value = "stacks" },
+    { name = "exp_to_drop", ty = "Option<u32>", value = "exp_to_drop" },
+]
+
+[[native.mixin]]
+id = "writing_desk_anvil_fields"
+target = "sunrise_client::game::native_hooks::Game::draw_native_screen"
+kind = "RETURN"
+helper = "src/workstation_polish/draw_desk_fields.rs"
+bindings = [
+    {name = "game", ty = "&Game<'_>", value = "self"},
+    {name = "batch", ty = "&mut HudBatch", value = "batch"},
+    {name = "ox", ty = "f32", value = "ox"},
+    {name = "oy", ty = "f32", value = "oy"},
+    {name = "rendered", ty = "bool", value = "$value"},
+]
+
+[[native.mixin]]
+id = "writing_desk_result_tooltip"
+target = "sunrise_client::game::native_hooks::Game::draw_native_screen_tooltip"
+kind = "HEAD"
+cancellable = true
+helper = "src/workstation_polish/desk_result_tooltip.rs"
+bindings = [
+    {name = "game", ty = "&mut Game<'_>", value = "&mut *self"},
+    {name = "batch", ty = "&mut HudBatch", value = "batch"},
+]
+
+[[native.mixin]]
+id = "kiln_charcoal_shift_click"
+target = "sunrise_client::game::remote::menu_interactions::Game::remote_menu_ops"
+kind = "HEAD"
+cancellable = true
+helper = "src/workstation_polish/kiln_quick_move.rs"
+bindings = [
+    {name = "game", ty = "&mut Game<'_>", value = "&mut *self"},
+    {name = "ops", ty = "&[(Option<usize>, i32, Input)]", value = "ops"},
+]
+
+[[native.mixin]]
+id = "cosmetic_inventory_glint_scale"
+target = "sunrise_client::game::item_draw::Game::draw_item_model"
+kind = "HEAD"
+cancellable = true
+helper = "src/workstation_polish/cosmetic_glint_scale.rs"
+bindings = [
+    {name = "game", ty = "&Game<'_>", value = "self"},
+    {name = "batch", ty = "&mut HudBatch", value = "batch"},
+    {name = "stack", ty = "&ItemStack", value = "stack"},
+    {name = "x", ty = "f32", value = "x"},
+    {name = "y", ty = "f32", value = "y"},
+]
+
+[[native.mixin]]
+id = "writing_desk_black_name_outline"
+target = "sunrise_client::game::stations::tooltip::Game::draw_prepared_tooltip"
+kind = "WRAP_OPERATION"
+selector = "batch.text_styled_with_font"
+require = 1
+ordinal = 0
+helper = "src/workstation_polish/item_tooltip_style.rs"
+bindings = [
+    {name = "batch", ty = "&mut HudBatch", value = "$receiver"},
+    {name = "atlas", ty = "&sunrise_client::hud::HudAtlas", value = "$arg0"},
+    {name = "text", ty = "&sunrise_client::text::Text", value = "$arg1"},
+    {name = "position", ty = "[f32; 2]", value = "$arg2"},
+    {name = "color", ty = "u32", value = "$arg3"},
+    {name = "shadow", ty = "bool", value = "$arg4"},
+    {name = "font", ty = "&str", value = "$arg5"},
+    {name = "draw", ty = "impl FnOnce(&mut HudBatch, &sunrise_client::hud::HudAtlas, &sunrise_client::text::Text, [f32; 2], u32, bool, &str) -> f32", value = "$operation"},
+]
+
+[[native.mixin]]
+id = "outerlands_strong_winds_rocket"
+fingerprint = "9cf61f141b9bac7cfc7fb2e80c8e9392a187fd3b359a1bdfba7a37f874c68bf7"
+target = "sunrise_client::game::fireworks::Game::follow_own_player"
+kind = "OVERWRITE"
+helper = "src/mechanics/native/outerlands_rocket.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }, { name = "r", ty = "&mut Rocket", value = "r" }]
+
+[[native.mixin]]
+id = "handshake_painting_variant_client"
+target = "sunrise_client::game::world_session::Game::open_world"
+kind = "HEAD"
+helper = "src/mechanics/native/handshake_variant.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "handshake_painting_variant_server"
+target = "sunrise_client::game::Game::finish_open_world"
+kind = "HEAD"
+helper = "src/mechanics/native/handshake_variant.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "rune_pearl_projectile_sprite"
+target = "sunrise_client::game::thrown_item_draw::Game::thrown_item_geometry"
+kind = "HEAD"
+cancellable = true
+helper = "src/mechanics/native/rune_pearl_sprite.rs"
+bindings = [
+    {name = "game", ty = "&Game<'_>", value = "self"},
+    {name = "a", ty = "&Projectile", value = "a"},
+    {name = "at", ty = "[f64; 3]", value = "at"},
+    {name = "c", ty = "glam::Vec3", value = "c"},
+    {name = "packed", ty = "u32", value = "packed"},
+    {name = "out", ty = "&mut Vec<Vertex>", value = "out"},
+]
+
+[[native.mixin]]
+id = "return_ruby_draw_pose"
+target = "sunrise_client::game::item_draw::Game::player_owner"
+kind = "RETURN"
+helper = "src/mechanics/native/return_ruby_pose.rs"
+bindings = [
+    {name = "stack", ty = "Option<&ItemStack>", value = "stack"},
+    {name = "owner", ty = "OwnerState", value = "$value"},
+]
+
+
+[[native.bridge]]
+id = "dispatch_copied_audio"
+kind = "INVOKE"
+target = "sunrise_client::game::native_hooks::play_sound::Game::dispatch_play_sounds"
+
+[[native.module]]
+id = "dev_audio"
+file = "crates/sunrise-client/src/game.rs"
+name = "sc_dev_audio"
+source = "src/dev_audio/mod.rs"
+
+[[native.mixin]]
+id = "bdad86d_use_beehive"
+target = "sunrise_client::game::beehives::Game::use_beehive"
+kind = "OVERWRITE"
+fingerprint = "105c73207eba81bd59496518617bdbceb697709321d645f9c95fae6a694089f8"
+helper = "src/dev_audio/use_beehive.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "pos", ty = "[i32; 3]", value = "pos" },
+    { name = "held", ty = "Option<&ItemStack>", value = "held" },
+]
+
+[[native.mixin]]
+id = "bdad86d_dispenser_event"
+target = "sunrise_client::game::dispenser::Game::dispenser_event"
+kind = "OVERWRITE"
+fingerprint = "71c4cfc5abb9272bd73410458fc5a0fe8ee06c6d125c4d19e8ee51fd6fae3ded"
+helper = "src/dev_audio/dispenser_event.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "id", ty = "i32", value = "id" },
+    { name = "pos", ty = "Pos", value = "pos" },
+    { name = "data", ty = "i32", value = "data" },
+]
+
+[[native.mixin]]
+id = "bdad86d_play_client_local_sound"
+target = "sunrise_client::game::level_sounds::Game::play_client_local_sound"
+kind = "OVERWRITE"
+fingerprint = "1e2da37f7ac82c5e4e0d50286d9bf30834e8dae7e75688bf6a2086c7ffe06b8c"
+helper = "src/dev_audio/play_client_local_sound.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "sound", ty = "LevelSound<'_>", value = "sound" },
+]
+
+[[native.mixin]]
+id = "bdad86d_place_painting"
+target = "sunrise_client::game::paintings::Game::place_painting"
+kind = "OVERWRITE"
+fingerprint = "47ffb633a7c8b2c8d34a99888e0c7c968022f00084f4f6bb4b3f921348f002ff"
+helper = "src/dev_audio/place_painting.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "hit", ty = "&Hit", value = "hit" },
+    { name = "stack", ty = "&ItemStack", value = "stack" },
+]
+
+[[native.mixin]]
+id = "bdad86d_use_potion_item"
+target = "sunrise_client::game::potions::Game::use_potion_item"
+kind = "OVERWRITE"
+fingerprint = "cc834bcb8c3fcaa702c4595df9f9c2685267f86592350bcf9b9dda7a4bb550a5"
+helper = "src/dev_audio/use_potion_item.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "stack", ty = "&ItemStack", value = "stack" },
+]
+
+[[native.mixin]]
+id = "bdad86d_use_tool"
+target = "sunrise_client::game::Game::use_tool"
+kind = "OVERWRITE"
+fingerprint = "509a35a63476a9698338e35f6f89ce3c8ae5eba8b451235e80c141c5f7d907d4"
+helper = "src/dev_audio/use_tool.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "stack", ty = "&ItemStack", value = "stack" },
+    { name = "allow_block_actions", ty = "bool", value = "allow_block_actions" },
+]
+
+[[native.mixin]]
+id = "burning_rubble_particles"
+target = "sunrise_client::game::native_hooks::client_tick_post::Game::native_client_tick_post"
+kind = "HEAD"
+helper = "src/rc29_burning_rubble.rs"
+bindings = [{name = "game", ty = "&mut Game<'_>", value = "&mut *self"}]
+
+[[native.mixin]]
+id = "rune_route_worker"
+target = "sunrise_client::game::native_hooks::base::Game::native_server_tick"
+kind = "HEAD"
+helper = "src/route_worker_launch.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "phase", ty = "mod_api::ServerTickPhase", value = "phase" },
+]
+
+[[native.mixin]]
+id = "gazetteer_photo_arm"
+target = "sunrise_client::game::native_hooks::render_frame_pre::Game::native_render_frame_pre"
+kind = "HEAD"
+helper = "src/photo_arm.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "gazetteer_photo_readback"
+target = "sunrise_client::game::chat::Game::save_screenshot"
+kind = "HEAD"
+cancellable = true
+helper = "src/photo_readback.rs"
+bindings = [
+    { name = "pending", ty = "&mut sunrise_client::gfx::PendingScreenshot", value = "&mut pending" },
+]
+
+[[native.mixin]]
+id = "sc_rune_pearl_draw"
+target = "sunrise_client::game::thrown_item_draw::Game::thrown_item_geometry"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/rune_pearl_draw.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "projectile", ty = "&Projectile", value = "a" },
+    { name = "position", ty = "[f64; 3]", value = "at" },
+    { name = "relative", ty = "glam::Vec3", value = "c" },
+    { name = "light", ty = "u32", value = "packed" },
+    { name = "vertices", ty = "&mut Vec<Vertex>", value = "out" },
+]
+
+[[native.mixin]]
+id = "sc_rune_pearl_guest"
+target = "sunrise_client::game::remote_projectiles::Game::remote_projectile_data"
+kind = "HEAD"
+helper = "src/mixins/rune_pearl_guest.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "id", ty = "i32", value = "id" },
+    { name = "values", ty = "&[(u8, i32, Value)]", value = "values" },
+]
+
+[[native.mixin]]
+id = "sc_illusioner_mirrors"
+target = "sunrise_client::game::creatures::Game::mob_run_geometry"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/illusioner_mirrors.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "frame", ty = "&MobDrawFrame<'_>", value = "frame" },
+    { name = "range", ty = "&std::ops::Range<usize>", value = "&range" },
+    { name = "vertices", ty = "&mut Vec<Vertex>", value = "&mut *out" },
+]
+
+[[native.mixin]]
+id = "survival_anvil_result"
+target = "sunrise_client::game::api_values::super::Game::api_anvil_update"
+kind = "HEAD"
+helper = "src/mixins/anvil_over_limit.rs"
+bindings = [
+    { name = "game", ty = "&super::Game<'_>", value = "&*self" },
+    { name = "inputs", ty = "&crate::menu::AnvilUpdateInputs<'_>", value = "&inputs" },
+    { name = "result", ty = "&mut crate::stations::AnvilResult", value = "&mut *result" },
+]
+
+[[native.mixin]]
+id = "survival_anvil_level_label"
+target = "sunrise_client::game::stations::draw::Game::draw_station"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/anvil_level_label.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "self" },
+    { name = "batch", ty = "&mut HudBatch", value = "batch" },
+]
+
+[[native.mixin]]
+id = "randomizer_spade"
+target = "sunrise_client::game::use_hand::Game::use_hand"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/randomizer_spade.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "self" },
+    { name = "block_hit", ty = "Option<&Hit>", value = "block_hit" },
+]
+
+[[native.mixin]]
+id = "retreat_horn_use"
+target = "sunrise_client::game::native_hooks::use_item_hand::Game::use_item_in_hand"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/retreat_horn_use.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "self" },
+    { name = "stack", ty = "&ItemStack", value = "stack" },
+]
+
+[[native.bridge]]
+id = "raid_nearby"
+target = "sunrise_client::game::raids::Game::raiding_nearby"
+kind = "INVOKE"
+
+[[native.bridge]]
+id = "raid_stop"
+target = "sunrise_client::game::raids::Game::raid_command_stop"
+kind = "INVOKE"
+
+[[native.mixin]]
+id = "retreat_horn_captain_loot"
+target = "sunrise_client::game::raids::Game::raider_died"
+kind = "HEAD"
+helper = "src/mixins/retreat_horn_drop.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "self" },
+    { name = "raider", ty = "&Mob", value = "m" },
+    { name = "by_player", ty = "bool", value = "by_player" },
+]
+
+[[native.mixin]]
+id = "portable_crafting_open"
+target = "sunrise_client::game::native_menus::Game::finish_open_mod_menu"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/portable_crafting_open.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "self" },
+    { name = "conn", ty = "u32", value = "conn" },
+    { name = "requested", ty = "&PendingModMenuOpen", value = "&open" },
+]
+
+[[native.bridge]]
+id = "open_vanilla_crafting"
+target = "sunrise_client::game::lan_crafting::Game::lan_open_crafting"
+kind = "INVOKE"
+
+[[native.mixin]]
+id = "portable_crafting_valid"
+target = "sunrise_client::game::lan_crafting::Game::lan_table_valid"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/portable_crafting_valid.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "guest", ty = "&Guest", value = "g" },
+    { name = "pos", ty = "[i32; 3]", value = "pos" },
+]
+
+[[native.mixin]]
+id = "protect_owned_pets"
+target = "sunrise_client::game::native_hooks::incoming_damage"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/pet_protection.rs"
+bindings = [
+    { name = "level", ty = "&sunrise_client::health::DamageLevel<'_>", value = "&level" },
+    { name = "hurting", ty = "sunrise_client::health::Hurting<'_>", value = "hurting" },
+]

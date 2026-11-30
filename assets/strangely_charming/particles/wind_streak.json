@@ -1,0 +1,25 @@
+{
+  "textures": [
+    "minecraft:small_gust_0",
+    "minecraft:small_gust_1",
+    "minecraft:small_gust_2",
+    "minecraft:small_gust_3",
+    "minecraft:small_gust_4",
+    "minecraft:small_gust_5",
+    "minecraft:small_gust_6",
+    "minecraft:small_gust_7"
+  ],
+  "sunrise:behaviour": {
+    "lifetime": 22,
+    "size": [
+      0.85,
+      0.45
+    ],
+    "alpha": [
+      0.48,
+      0.0
+    ],
+    "gravity": 0.0,
+    "friction": 1.0
+  }
+}

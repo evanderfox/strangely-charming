@@ -1,0 +1,37 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.badlands"
+      }
+    },
+    "minecraft:gameplay/creature_world_gen_spawn_probability": 0.03,
+    "minecraft:gameplay/natural_mob_spawns": {
+      "spawns_by_category": {},
+      "spawn_costs": {}
+    },
+    "minecraft:gameplay/snow_golem_melts": true,
+    "minecraft:visual/sky_color": "#35332f",
+    "minecraft:visual/fog_color": "#5a5347",
+    "minecraft:visual/ambient_light_color": "#000000",
+    "minecraft:visual/cloud_color": "#0086515a",
+    "minecraft:visual/star_brightness": 0.55,
+    "minecraft:visual/sky_light_factor": 0.24,
+    "minecraft:visual/sun_angle": 180.0,
+    "minecraft:visual/moon_angle": 180.0
+  },
+  "carvers": [],
+  "downfall": 0.0,
+  "effects": {
+    "foliage_color": "#b39a55",
+    "grass_color": "#b39a55",
+    "water_color": "#6f9c99"
+  },
+  "features": [],
+  "has_precipitation": false,
+  "temperature": 2.0,
+  "spawners": {},
+  "spawn_costs": {}
+}

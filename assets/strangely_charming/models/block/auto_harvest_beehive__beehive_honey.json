@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/beehive_honey",
+  "textures": {
+    "front": "strangely_charming:block/auto_harvest_beehive_front_honey",
+    "particle": "strangely_charming:block/auto_harvest_beehive_side",
+    "side": "strangely_charming:block/auto_harvest_beehive_side",
+    "top": "strangely_charming:block/auto_harvest_beehive_top"
+  }
+}

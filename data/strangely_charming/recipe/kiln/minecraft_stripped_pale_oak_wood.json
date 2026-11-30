@@ -1,0 +1,6 @@
+{
+  "type": "strangely_charming:kiln_smelting",
+  "input": "minecraft:stripped_pale_oak_wood",
+  "output": "minecraft:charcoal",
+  "cookingtime": 100
+}

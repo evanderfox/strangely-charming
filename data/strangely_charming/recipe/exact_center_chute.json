@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CCC",
+    "C C",
+    "CRC"
+  ],
+  "key": {
+    "C": "minecraft:cobblestone",
+    "R": "strangely_charming:rune_dust"
+  },
+  "result": {
+    "id": "strangely_charming:exact_center_chute",
+    "count": 1
+  }
+}

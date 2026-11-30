@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "strangely_charming:red_mud",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "strangely_charming:packed_red_mud"
+  }
+}

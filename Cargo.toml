@@ -1,9 +1,9 @@
 [package]
 name = "strangely_charming"
-version = "0.2.42"
+version = "1.0.1"
 edition = "2024"
-license-file = "LICENSING.md"
-description = "Configurable crafting, exploration, and village features for Horizon"
-
-[lib]
-path = "src/lib.rs"
+[dependencies]
+mod_serde = { package = "serde", version = "1", features = ["derive"] }
+mod_json = { package = "serde_json", version = "1" }
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }
+png = "=0.18.1"

@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:amethyst_block",
-  "result": {
-    "id": "strangely_charming:runic_amethyst_6",
-    "count": 1
-  }
-}

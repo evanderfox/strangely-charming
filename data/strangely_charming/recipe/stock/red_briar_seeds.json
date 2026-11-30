@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:sweet_berries",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "strangely_charming:red_briar_seeds",
+    "count": 1
+  }
+}

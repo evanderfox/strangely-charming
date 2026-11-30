@@ -1,0 +1,10 @@
+{
+  "result": {
+    "id": "strangely_charming:redbark_planks",
+    "count": 4
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#strangely_charming:redbark_logs"
+  ]
+}

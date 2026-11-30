@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "strangely_charming:block/auto_dispenser__dispenser"
+    },
+    "facing=east": {
+      "model": "strangely_charming:block/auto_dispenser__dispenser",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "strangely_charming:block/auto_dispenser__dispenser",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "strangely_charming:block/auto_dispenser__dispenser",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "strangely_charming:block/auto_dispenser__dispenser_vertical"
+    },
+    "facing=down": {
+      "model": "strangely_charming:block/auto_dispenser__dispenser_vertical",
+      "x": 180
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:stone_pressure_plate",
+  "block": "strangely_charming:player_only_pressure_plate",
+  "components": {
+    "minecraft:item_name": {
+      "translate": "block.strangely_charming.player_only_pressure_plate"
+    }
+  }
+}

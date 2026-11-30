@@ -1,0 +1,6 @@
+{
+  "type": "strangely_charming:kiln_smelting",
+  "input": "minecraft:charcoal",
+  "output": "minecraft:black_dye",
+  "cookingtime": 100
+}

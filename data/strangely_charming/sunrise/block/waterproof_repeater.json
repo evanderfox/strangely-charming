@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:repeater",
+  "item": true,
+  "state_properties": {
+    "waterlogged": {
+      "type": "boolean"
+    }
+  }
+}

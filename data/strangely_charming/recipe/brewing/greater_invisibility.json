@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:potion",
+    "potion_contents": {
+      "potions": "minecraft:invisibility"
+    }
+  },
+  "reagent": {
+    "item": "strangely_charming:rune_dust"
+  },
+  "output": {
+    "id": "strangely_charming:greater_invisibility"
+  }
+}

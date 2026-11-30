@@ -1,0 +1,270 @@
+{
+  "bat_bucket_grab": {
+    "sounds": [
+      "strangely_charming:bat_bucket_grab"
+    ],
+    "subtitle": "subtitles.strangely_charming.bat_bucket_grab"
+  },
+  "bat_bucket_release": {
+    "sounds": [
+      "strangely_charming:bat_bucket_release"
+    ],
+    "subtitle": "subtitles.strangely_charming.bat_bucket_release"
+  },
+  "quest.complete_task": {
+    "sounds": [
+      "strangely_charming:feedback/complete_task"
+    ]
+  },
+  "quest.complete": {
+    "sounds": [
+      "strangely_charming:feedback/quest_complete"
+    ]
+  },
+  "item.chisel": {
+    "sounds": [
+      "strangely_charming:feedback/chisel"
+    ]
+  },
+  "item.journal_page": {
+    "sounds": [
+      "strangely_charming:feedback/journal_page"
+    ]
+  },
+  "block.rune_break": {
+    "sounds": [
+      "strangely_charming:feedback/rune_break"
+    ]
+  },
+  "block.rune_break2": {
+    "sounds": [
+      "strangely_charming:feedback/rune_break2"
+    ]
+  },
+  "block.rune_break_silent": {
+    "sounds": []
+  },
+  "table_saw": {
+    "sounds": [
+      "strangely_charming:feedback/saw"
+    ]
+  },
+  "writing_desk_pickup": {
+    "sounds": [
+      "strangely_charming:feedback/scribble"
+    ]
+  },
+  "entity.roof_jumper.descent": {
+    "sounds": [
+      {
+        "name": "strangely_charming:originals/jumper_roar"
+      }
+    ],
+    "subtitle": "subtitles.strangely_charming.entity.roof_jumper.descent"
+  },
+  "ambient.thunderwaste_low_broad_gale": {
+    "sounds": [
+      {
+        "name": "strangely_charming:ambient/thunderwaste_low_broad_gale",
+        "stream": false
+      }
+    ]
+  },
+  "ambient.thunderwaste_thunder": {
+    "sounds": [
+      {
+        "name": "strangely_charming:ambient/thunderwaste_thunder",
+        "stream": false
+      }
+    ]
+  },
+  "ambient.roseveil_battle": {
+    "sounds": [
+      {
+        "name": "strangely_charming:originals/battle_fade"
+      },
+      {
+        "name": "strangely_charming:originals/battle_fade_2"
+      }
+    ],
+    "subtitle": "subtitles.strangely_charming.ambient.roseveil_battle"
+  },
+  "ambient.roseveil_harp": {
+    "sounds": [
+      {
+        "name": "strangely_charming:originals/harp_1"
+      },
+      {
+        "name": "strangely_charming:originals/harp_2"
+      },
+      {
+        "name": "strangely_charming:originals/harp_3"
+      },
+      {
+        "name": "strangely_charming:originals/harp_distant"
+      },
+      {
+        "name": "strangely_charming:originals/harp_distant_2"
+      },
+      {
+        "name": "strangely_charming:originals/harp_very_distant"
+      }
+    ],
+    "subtitle": "subtitles.strangely_charming.ambient.roseveil_harp"
+  },
+  "ambient.roseveil_laugh": {
+    "sounds": [
+      {
+        "name": "strangely_charming:originals/laugh_distant"
+      },
+      {
+        "name": "strangely_charming:originals/laugh_distant_2"
+      }
+    ],
+    "subtitle": "subtitles.strangely_charming.ambient.roseveil_laugh"
+  },
+  "ambient.blighted_city_ambiance_1": {
+    "sounds": [
+      {
+        "name": "strangely_charming:originals/blighted_city_ambiance_1",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.blighted_city_ambiance_2": {
+    "sounds": [
+      {
+        "name": "strangely_charming:originals/blighted_city_ambiance_2",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.blighted_city_ambiance_long_1": {
+    "sounds": [
+      {
+        "name": "strangely_charming:originals/blighted_city_ambiance_long_1",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.thunderwaste_badlands": {
+    "sounds": [
+      {
+        "name": "strangely_charming:ambient/thunderwaste_badlands",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.thunderwaste_wind_1": {
+    "sounds": [
+      {
+        "name": "charmonium:ambience/wind/cold_wind1",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.thunderwaste_wind_2": {
+    "sounds": [
+      {
+        "name": "charmonium:ambience/wind/cold_wind2",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.thunderwaste_wind_3": {
+    "sounds": [
+      {
+        "name": "charmonium:ambience/wind/high1",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.thunderwaste_wind_4": {
+    "sounds": [
+      {
+        "name": "charmonium:ambience/wind/high2",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.thunderwaste_wind_5": {
+    "sounds": [
+      {
+        "name": "charmonium:ambience/wind/wind1",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.thunderwaste_wind_6": {
+    "sounds": [
+      {
+        "name": "charmonium:ambience/wind/wind2",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.thunderwaste_wind_7": {
+    "sounds": [
+      {
+        "name": "charmonium:ambience/wind/wind3",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.thunderwaste_wind_8": {
+    "sounds": [
+      {
+        "name": "charmonium:ambience/wind/wind4",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.blighted_city_echo": {
+    "sounds": [
+      {
+        "name": "charmonium:ambience/dimensions/dimensionfx6",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.there": {
+    "sounds": [
+      {
+        "name": "charmonium:music/tharna",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.beneath": {
+    "sounds": [
+      {
+        "name": "charmonium:music/undir",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.mouse": {
+    "sounds": [
+      {
+        "name": "charmonium:music/mus",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.stone": {
+    "sounds": [
+      {
+        "name": "charmonium:music/steinn",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.ghost": {
+    "sounds": [
+      {
+        "name": "charmonium:music/draugur",
+        "stream": true
+      }
+    ]
+  }
+}

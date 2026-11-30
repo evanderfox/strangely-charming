@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "strangely_charming:block/moonhollow_quartz"
+    },
+    "axis=x": {
+      "model": "strangely_charming:block/moonhollow_quartz",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "strangely_charming:block/moonhollow_quartz",
+      "x": 90
+    }
+  }
+}

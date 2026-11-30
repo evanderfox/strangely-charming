@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "strangely_charming:block/burning_rubble"
+    },
+    "lit=false": {
+      "model": "strangely_charming:block/rubble"
+    }
+  }
+}

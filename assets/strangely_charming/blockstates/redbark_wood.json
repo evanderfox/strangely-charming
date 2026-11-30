@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "strangely_charming:block/redbark_wood"
+    },
+    "axis=x": {
+      "model": "strangely_charming:block/redbark_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "strangely_charming:block/redbark_wood",
+      "x": 90
+    }
+  }
+}

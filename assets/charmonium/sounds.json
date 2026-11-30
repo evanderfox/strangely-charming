@@ -1,0 +1,1436 @@
+{
+  "ambience.village.short": {
+    "sounds": [
+      {
+        "name": "charmonium:ambience/village/village1"
+      },
+      {
+        "name": "charmonium:ambience/village/village2"
+      },
+      {
+        "name": "charmonium:ambience/village/village3"
+      },
+      {
+        "name": "charmonium:ambience/village/village4"
+      },
+      {
+        "name": "charmonium:ambience/village/village5"
+      },
+      {
+        "name": "charmonium:ambience/village/village6"
+      },
+      {
+        "name": "charmonium:ambience/village/village7"
+      },
+      {
+        "name": "charmonium:ambience/village/village8"
+      },
+      {
+        "name": "charmonium:ambience/village/village9"
+      },
+      {
+        "name": "charmonium:ambience/village/village10"
+      },
+      {
+        "name": "charmonium:ambience/village/village11"
+      },
+      {
+        "name": "charmonium:ambience/village/village12"
+      }
+    ]
+  },
+  "ambience.mineshaft.short": {
+    "sounds": [
+      {
+        "name": "charmonium:ambience/mineshaft/woodcreak1"
+      },
+      {
+        "name": "charmonium:ambience/mineshaft/woodcreak2"
+      },
+      {
+        "name": "charmonium:ambience/mineshaft/woodcreak3"
+      },
+      {
+        "name": "charmonium:ambience/mineshaft/woodcreak4"
+      },
+      {
+        "name": "charmonium:ambience/mineshaft/woodcreak5"
+      }
+    ]
+  },
+  "music.tharna": {
+    "sounds": [
+      {
+        "name": "charmonium:music/tharna",
+        "stream": true,
+        "volume": 0.25
+      }
+    ]
+  },
+  "music.undir": {
+    "sounds": [
+      {
+        "name": "charmonium:music/undir",
+        "stream": true,
+        "volume": 0.25
+      }
+    ]
+  },
+  "music.mus": {
+    "sounds": [
+      {
+        "name": "charmonium:music/mus",
+        "stream": true,
+        "volume": 0.4
+      }
+    ]
+  },
+  "music.steinn": {
+    "sounds": [
+      {
+        "name": "charmonium:music/steinn",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "music.draugur": {
+    "sounds": [
+      {
+        "name": "charmonium:music/draugur",
+        "stream": true,
+        "volume": 0.4
+      }
+    ]
+  },
+  "music.ruin": {
+    "sounds": [
+      {
+        "name": "charmonium:music/steinn",
+        "stream": true,
+        "volume": 0.45
+      },
+      {
+        "name": "charmonium:music/draugur",
+        "stream": true,
+        "volume": 0.4
+      }
+    ]
+  },
+  "music.pool.overworld.creative": {
+    "sounds": [
+      {
+        "name": "minecraft:music.creative",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.game": {
+    "sounds": [
+      {
+        "name": "minecraft:music.game",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.under_water": {
+    "sounds": [
+      {
+        "name": "minecraft:music.under_water",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.nether.basalt_deltas": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.basalt_deltas",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.nether.crimson_forest": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.crimson_forest",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.nether.nether_wastes": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.nether_wastes",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.nether.soul_sand_valley": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.soul_sand_valley",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.nether.warped_forest": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.warped_forest",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.badlands": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.badlands",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.bamboo_jungle": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.bamboo_jungle",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.cherry_grove": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.cherry_grove",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.deep_dark": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.deep_dark",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.desert": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.desert",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.dripstone_caves": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.dripstone_caves",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.flower_forest": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.flower_forest",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.forest": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.forest",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.frozen_peaks": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.frozen_peaks",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.grove": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.grove",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.jagged_peaks": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.jagged_peaks",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.jungle": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.jungle",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.lush_caves": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.lush_caves",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.meadow": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.meadow",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.old_growth_taiga": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.old_growth_taiga",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.snowy_slopes": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.snowy_slopes",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.sparse_jungle": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.sparse_jungle",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.stony_peaks": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.stony_peaks",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.sulfur_caves": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.sulfur_caves",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.overworld.overworld.swamp": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.swamp",
+        "type": "event",
+        "weight": 92
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      }
+    ]
+  },
+  "music.pool.icy.creative": {
+    "sounds": [
+      {
+        "name": "minecraft:music.creative",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.game": {
+    "sounds": [
+      {
+        "name": "minecraft:music.game",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.under_water": {
+    "sounds": [
+      {
+        "name": "minecraft:music.under_water",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.nether.basalt_deltas": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.basalt_deltas",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.nether.crimson_forest": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.crimson_forest",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.nether.nether_wastes": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.nether_wastes",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.nether.soul_sand_valley": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.soul_sand_valley",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.nether.warped_forest": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.warped_forest",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.badlands": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.badlands",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.bamboo_jungle": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.bamboo_jungle",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.cherry_grove": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.cherry_grove",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.deep_dark": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.deep_dark",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.desert": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.desert",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.dripstone_caves": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.dripstone_caves",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.flower_forest": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.flower_forest",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.forest": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.forest",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.frozen_peaks": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.frozen_peaks",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.grove": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.grove",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.jagged_peaks": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.jagged_peaks",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.jungle": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.jungle",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.lush_caves": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.lush_caves",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.meadow": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.meadow",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.old_growth_taiga": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.old_growth_taiga",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.snowy_slopes": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.snowy_slopes",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.sparse_jungle": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.sparse_jungle",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.stony_peaks": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.stony_peaks",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.sulfur_caves": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.sulfur_caves",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.icy.overworld.swamp": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.swamp",
+        "type": "event",
+        "weight": 64
+      },
+      {
+        "name": "charmonium:music.tharna",
+        "type": "event",
+        "weight": 8
+      },
+      {
+        "name": "charmonium:music.mus",
+        "type": "event",
+        "weight": 28
+      }
+    ]
+  },
+  "music.pool.nether.creative": {
+    "sounds": [
+      {
+        "name": "minecraft:music.creative",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.game": {
+    "sounds": [
+      {
+        "name": "minecraft:music.game",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.under_water": {
+    "sounds": [
+      {
+        "name": "minecraft:music.under_water",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.nether.basalt_deltas": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.basalt_deltas",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.nether.crimson_forest": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.crimson_forest",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.nether.nether_wastes": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.nether_wastes",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.nether.soul_sand_valley": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.soul_sand_valley",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.nether.warped_forest": {
+    "sounds": [
+      {
+        "name": "minecraft:music.nether.warped_forest",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.badlands": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.badlands",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.bamboo_jungle": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.bamboo_jungle",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.cherry_grove": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.cherry_grove",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.deep_dark": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.deep_dark",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.desert": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.desert",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.dripstone_caves": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.dripstone_caves",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.flower_forest": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.flower_forest",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.forest": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.forest",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.frozen_peaks": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.frozen_peaks",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.grove": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.grove",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.jagged_peaks": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.jagged_peaks",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.jungle": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.jungle",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.lush_caves": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.lush_caves",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.meadow": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.meadow",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.old_growth_taiga": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.old_growth_taiga",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.snowy_slopes": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.snowy_slopes",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.sparse_jungle": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.sparse_jungle",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.stony_peaks": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.stony_peaks",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.sulfur_caves": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.sulfur_caves",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  },
+  "music.pool.nether.overworld.swamp": {
+    "sounds": [
+      {
+        "name": "minecraft:music.overworld.swamp",
+        "type": "event",
+        "weight": 67
+      },
+      {
+        "name": "charmonium:music.undir",
+        "type": "event",
+        "weight": 33
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "strangely_charming:discovery/briar_fields",
+  "display": {
+    "title": {
+      "text": "False Paradise"
+    },
+    "description": {
+      "text": "Find Roseveil. Keep your wits about you!"
+    },
+    "icon": {
+      "id": "minecraft:pink_petals"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "strangely_charming:outerlands",
+                "biomes": "strangely_charming:roseveil"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

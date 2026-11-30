@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "strangely_charming:auto_harvest_beehive",
+              "condition": "minecraft:tool/can_silk_touch",
+              "modifier": [
+                {
+                  "type": "minecraft:copy_components",
+                  "source": "block_entity",
+                  "include": [
+                    "minecraft:bees"
+                  ]
+                },
+                {
+                  "type": "minecraft:copy_state",
+                  "block": "strangely_charming:auto_harvest_beehive",
+                  "properties": [
+                    "honey_level"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "strangely_charming:auto_harvest_beehive"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "strangely_charming:blocks/auto_harvest_beehive"
+}

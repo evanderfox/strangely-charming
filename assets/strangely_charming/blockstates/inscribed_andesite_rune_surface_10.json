@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "strangely_charming:block/inscribed_andesite_rune_surface_10",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "strangely_charming:block/inscribed_andesite_rune_surface_10",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "strangely_charming:block/inscribed_andesite_rune_surface_10",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "strangely_charming:block/inscribed_andesite_rune_surface_10",
+      "y": 270
+    }
+  }
+}

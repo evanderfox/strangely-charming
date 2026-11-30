@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/lever",
+  "textures": {
+    "particle": "strangely_charming:block/waterproof_lever_base",
+    "base": "strangely_charming:block/waterproof_lever_base",
+    "lever": "strangely_charming:block/waterproof_lever_shaft"
+  }
+}

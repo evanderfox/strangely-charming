@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "result": {
+    "id": "strangely_charming:temple_ashlar_slab",
+    "count": 1
+  },
+  "ingredient": "strangely_charming:temple_ashlar_polished"
+}

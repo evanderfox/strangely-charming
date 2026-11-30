@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "strangely_charming:block/stripped_redbark_log"
+    },
+    "axis=x": {
+      "model": "strangely_charming:block/stripped_redbark_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "strangely_charming:block/stripped_redbark_log",
+      "x": 90
+    }
+  }
+}

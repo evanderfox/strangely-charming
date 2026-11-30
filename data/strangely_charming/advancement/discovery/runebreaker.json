@@ -1,0 +1,29 @@
+{
+  "parent": "strangely_charming:discovery/rune_dust",
+  "display": {
+    "title": {
+      "text": "Everything Looks like a Nail"
+    },
+    "description": {
+      "text": "Obtain a Runebreaker."
+    },
+    "icon": {
+      "id": "strangely_charming:runebreaker"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "strangely_charming:runebreaker"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "strangely_charming:block/temple_ashlar_pillar",
+    "end": "strangely_charming:block/temple_ashlar_pillar_top_bottom"
+  }
+}

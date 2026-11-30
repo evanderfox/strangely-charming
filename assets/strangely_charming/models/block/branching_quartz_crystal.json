@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "strangely_charming:block/moonhollow_quartz_dead_bush"
+  }
+}

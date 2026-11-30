@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "strangely_charming:block/calcite_pillar"
+    },
+    "axis=x": {
+      "model": "strangely_charming:block/calcite_pillar",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "strangely_charming:block/calcite_pillar",
+      "x": 90
+    }
+  }
+}

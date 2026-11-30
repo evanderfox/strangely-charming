@@ -1,0 +1,13 @@
+{
+  "template": "minecraft:amethyst_block",
+  "item": true,
+  "state_properties": {
+    "power": {
+      "type": "enum",
+      "values": [
+        "0",
+        "15"
+      ]
+    }
+  }
+}

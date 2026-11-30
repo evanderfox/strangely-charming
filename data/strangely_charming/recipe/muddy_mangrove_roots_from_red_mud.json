@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "strangely_charming:red_mud",
+    "minecraft:mangrove_roots"
+  ],
+  "result": {
+    "id": "minecraft:muddy_mangrove_roots"
+  }
+}

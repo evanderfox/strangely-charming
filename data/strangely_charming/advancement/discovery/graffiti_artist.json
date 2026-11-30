@@ -1,0 +1,22 @@
+{
+  "parent": "strangely_charming:discovery/journal_obtained",
+  "display": {
+    "title": {
+      "text": "Graffiti Artist"
+    },
+    "description": {
+      "text": "Inscribe a rune using a Rune Chisel."
+    },
+    "icon": {
+      "id": "strangely_charming:rune_chisel"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

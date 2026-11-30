@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:amethyst_shard",
+  "max_stack_size": 16,
+  "components": {
+    "minecraft:damage_resistant": {
+      "types": "#strangely_charming:legendary_item_damage"
+    }
+  }
+}

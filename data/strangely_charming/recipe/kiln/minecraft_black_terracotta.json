@@ -1,0 +1,6 @@
+{
+  "type": "strangely_charming:kiln_smelting",
+  "input": "minecraft:black_terracotta",
+  "output": "minecraft:black_glazed_terracotta",
+  "cookingtime": 100
+}

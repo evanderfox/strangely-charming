@@ -1,0 +1,8 @@
+{
+  "amount": 2,
+  "trades": [
+    "strangely_charming:scrollkeeper/scroll_sealed_journeyman",
+    "strangely_charming:scrollkeeper/return_ruby"
+  ],
+  "random_sequence": "strangely_charming:trade_set/scrollkeeper/level_3"
+}

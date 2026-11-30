@@ -1,0 +1,22 @@
+{
+  "parent": "strangely_charming:discovery/runebreaker",
+  "display": {
+    "title": {
+      "text": "Vandal"
+    },
+    "description": {
+      "text": "Destroy part of a rune circle."
+    },
+    "icon": {
+      "id": "strangely_charming:runic_capstone_17"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

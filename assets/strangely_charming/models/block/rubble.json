@@ -1,0 +1,267 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/cobbled_deepslate",
+    "shale": "minecraft:block/cobbled_deepslate",
+    "ash": "minecraft:block/blackstone_top",
+    "cinders": "minecraft:block/gravel"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#ash"
+        },
+        "down": {
+          "texture": "#ash"
+        },
+        "north": {
+          "texture": "#ash"
+        },
+        "east": {
+          "texture": "#ash"
+        },
+        "south": {
+          "texture": "#ash"
+        },
+        "west": {
+          "texture": "#ash"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        3,
+        1
+      ],
+      "to": [
+        8,
+        5,
+        7
+      ],
+      "faces": {
+        "up": {
+          "texture": "#shale"
+        },
+        "down": {
+          "texture": "#shale"
+        },
+        "north": {
+          "texture": "#shale"
+        },
+        "east": {
+          "texture": "#shale"
+        },
+        "south": {
+          "texture": "#shale"
+        },
+        "west": {
+          "texture": "#shale"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        5,
+        2
+      ],
+      "to": [
+        7,
+        8,
+        6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#shale"
+        },
+        "down": {
+          "texture": "#shale"
+        },
+        "north": {
+          "texture": "#shale"
+        },
+        "east": {
+          "texture": "#shale"
+        },
+        "south": {
+          "texture": "#shale"
+        },
+        "west": {
+          "texture": "#shale"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        3,
+        2
+      ],
+      "to": [
+        14,
+        6,
+        8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cinders"
+        },
+        "down": {
+          "texture": "#cinders"
+        },
+        "north": {
+          "texture": "#cinders"
+        },
+        "east": {
+          "texture": "#cinders"
+        },
+        "south": {
+          "texture": "#cinders"
+        },
+        "west": {
+          "texture": "#cinders"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        6,
+        3
+      ],
+      "to": [
+        14,
+        7,
+        6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#shale"
+        },
+        "down": {
+          "texture": "#shale"
+        },
+        "north": {
+          "texture": "#shale"
+        },
+        "east": {
+          "texture": "#shale"
+        },
+        "south": {
+          "texture": "#shale"
+        },
+        "west": {
+          "texture": "#shale"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        3,
+        9
+      ],
+      "to": [
+        12,
+        7,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#shale"
+        },
+        "down": {
+          "texture": "#shale"
+        },
+        "north": {
+          "texture": "#shale"
+        },
+        "east": {
+          "texture": "#shale"
+        },
+        "south": {
+          "texture": "#shale"
+        },
+        "west": {
+          "texture": "#shale"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        3,
+        9
+      ],
+      "to": [
+        4,
+        5,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cinders"
+        },
+        "down": {
+          "texture": "#cinders"
+        },
+        "north": {
+          "texture": "#cinders"
+        },
+        "east": {
+          "texture": "#cinders"
+        },
+        "south": {
+          "texture": "#cinders"
+        },
+        "west": {
+          "texture": "#cinders"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        3,
+        10
+      ],
+      "to": [
+        16,
+        4,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#ash"
+        },
+        "down": {
+          "texture": "#ash"
+        },
+        "north": {
+          "texture": "#ash"
+        },
+        "east": {
+          "texture": "#ash"
+        },
+        "south": {
+          "texture": "#ash"
+        },
+        "west": {
+          "texture": "#ash"
+        }
+      }
+    }
+  ]
+}

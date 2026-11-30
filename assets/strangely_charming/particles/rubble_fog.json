@@ -1,0 +1,30 @@
+{
+  "textures": [
+    "strangely_charming:city_smoke_0",
+    "strangely_charming:city_smoke_1",
+    "strangely_charming:city_smoke_2",
+    "strangely_charming:city_smoke_3",
+    "strangely_charming:city_smoke_4",
+    "strangely_charming:city_smoke_5",
+    "strangely_charming:city_smoke_6",
+    "strangely_charming:city_smoke_7"
+  ],
+  "sunrise:behaviour": {
+    "lifetime": 135,
+    "size": [
+      1,
+      1
+    ],
+    "alpha": [
+      0,
+      0
+    ],
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "gravity": 0,
+    "friction": 1
+  }
+}

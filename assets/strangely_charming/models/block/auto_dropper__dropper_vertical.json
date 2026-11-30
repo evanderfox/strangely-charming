@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/dropper_vertical",
+  "textures": {
+    "front": "strangely_charming:block/auto_dropper_front_vertical",
+    "side": "strangely_charming:block/contraption_stone"
+  }
+}

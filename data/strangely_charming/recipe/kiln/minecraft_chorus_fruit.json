@@ -1,0 +1,6 @@
+{
+  "type": "strangely_charming:kiln_smelting",
+  "input": "minecraft:chorus_fruit",
+  "output": "minecraft:purple_dye",
+  "cookingtime": 100
+}

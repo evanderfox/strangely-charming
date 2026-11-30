@@ -1,0 +1,12 @@
+{
+  "template": "minecraft:paper",
+  "max_stack_size": 16,
+  "rarity": "uncommon",
+  "components": {
+    "minecraft:item_name": {
+      "translate": "item.strangely_charming.gender_fluid",
+      "color": "yellow"
+    },
+    "minecraft:enchantment_glint_override": true
+  }
+}

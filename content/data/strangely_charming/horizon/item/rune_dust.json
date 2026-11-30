@@ -1,9 +1,0 @@
-{
-  "template": "minecraft:stick",
-  "max_stack_size": 64,
-  "components": {
-    "minecraft:item_name": {
-      "translate": "item.strangely_charming.rune_dust"
-    }
-  }
-}

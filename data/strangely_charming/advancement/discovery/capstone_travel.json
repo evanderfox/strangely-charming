@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "strangely_charming:discovery/capstone_attempt",
+  "display": {
+    "title": {
+      "text": "Where the Rune Leads"
+    },
+    "description": {
+      "text": "Arrive at a Runic Capstone’s destination."
+    },
+    "icon": {
+      "id": "strangely_charming:rune_pearl"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_black"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_blue"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_brown"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_cyan"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_gray"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_green"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_light_blue"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_light_gray"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_lime"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_magenta"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_orange"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_pink"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_purple"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_red"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_white"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:moonstone_yellow"
+        }
+      ]
+    }
+  ]
+}

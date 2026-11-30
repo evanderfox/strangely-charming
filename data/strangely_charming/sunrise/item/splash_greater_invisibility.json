@@ -1,0 +1,17 @@
+{
+  "template": "minecraft:splash_potion",
+  "components": {
+    "minecraft:potion_contents": {
+      "custom_color": 16185078,
+      "custom_effects": [
+        {
+          "id": "minecraft:invisibility",
+          "amplifier": 17,
+          "duration": 1800,
+          "show_particles": false,
+          "show_icon": true
+        }
+      ]
+    }
+  }
+}

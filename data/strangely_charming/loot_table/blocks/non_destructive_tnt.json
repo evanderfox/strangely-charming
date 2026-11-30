@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "strangely_charming:non_destructive_tnt",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "strangely_charming:non_destructive_tnt",
+            "state": {
+              "unstable": "false"
+            }
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ],
+  "random_sequence": "strangely_charming:blocks/non_destructive_tnt"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GRG",
+    "RGR",
+    "GRG"
+  ],
+  "key": {
+    "G": "minecraft:gunpowder",
+    "R": "strangely_charming:rune_dust"
+  },
+  "result": {
+    "id": "strangely_charming:non_destructive_tnt",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "strangely_charming:kiln_smelting",
+  "input": "strangely_charming:temple_ashlar_bricks",
+  "output": "strangely_charming:temple_ashlar_cracked",
+  "cookingtime": 100
+}
