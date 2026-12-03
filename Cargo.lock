@@ -441,7 +441,7 @@ dependencies = [
 
 [[package]]
 name = "strangely_charming"
-version = "1.0.1"
+version = "1.0.3"
 dependencies = [
  "png",
  "serde",

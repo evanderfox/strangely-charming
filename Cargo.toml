@@ -1,6 +1,6 @@
 [package]
 name = "strangely_charming"
-version = "1.0.1"
+version = "1.0.3"
 edition = "2024"
 [dependencies]
 mod_serde = { package = "serde", version = "1", features = ["derive"] }

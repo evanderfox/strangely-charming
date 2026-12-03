@@ -114,23 +114,25 @@ pub fn captured(nonce: u64, image: ScreenshotImage) {
     state.expire();
     if let Some(capture) = state.captures.get_mut(&nonce) {
         capture.image = Some(image);
-        commit(&mut state, nonce);
+        let _ = commit(&mut state, nonce);
     }
 }
 
 pub fn confirmed(nonce: u64, id: &str) {
+    let _ = confirm(nonce, id);
+}
+
+fn confirm(nonce: u64, id: &str) -> Option<std::thread::JoinHandle<()>> {
     if !valid_id(id) {
-        return;
+        return None;
     }
     let mut state = STATE.lock().unwrap();
     state.expire();
-    if let Some(capture) = state.captures.get_mut(&nonce) {
-        capture.id = Some(id.to_owned());
-        commit(&mut state, nonce);
-    }
+    state.captures.get_mut(&nonce)?.id = Some(id.to_owned());
+    commit(&mut state, nonce)
 }
 
-fn commit(state: &mut State, nonce: u64) {
+fn commit(state: &mut State, nonce: u64) -> Option<std::thread::JoinHandle<()>> {
     if let Some(capture) = state.captures.get(&nonce)
         && capture.image.is_some()
         && capture.id.is_some()
@@ -143,17 +145,17 @@ fn commit(state: &mut State, nonce: u64) {
         else {
             unreachable!()
         };
-        let Some(root) = SCREENSHOTS.get().cloned() else {
-            return;
-        };
-        let _ = std::thread::Builder::new()
+        let root = SCREENSHOTS.get()?.clone();
+        return std::thread::Builder::new()
             .name("gazetteer-photo-save".into())
             .spawn(move || {
                 if save(&root, &id, nonce, image).is_some() {
                     STATE.lock().unwrap().missing = None;
                 }
-            });
+            })
+            .ok();
     }
+    None
 }
 
 fn photo_path(root: &Path, id: &str, create: bool) -> Option<PathBuf> {
@@ -198,11 +200,11 @@ fn save(root: &Path, id: &str, nonce: u64, image: ScreenshotImage) -> Option<()>
         writer.finish().ok()?;
         output.flush().ok()?;
         drop(output);
-        fs::rename(&temporary, destination).ok()
+        // The server supplies the destination ID. Publish the finished PNG
+        // only if the filename is still unused, including on a concurrent save.
+        fs::hard_link(&temporary, destination).ok()
     })();
-    if result.is_none() {
-        let _ = fs::remove_file(temporary);
-    }
+    let _ = fs::remove_file(temporary);
     result
 }
 
@@ -346,4 +348,51 @@ pub fn draw(draw: &mut dyn DrawContext, id: &str, rect: [f32; 4]) -> bool {
         return false;
     }
     true
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn acknowledgement_keeps_an_existing_photo() {
+        struct Scratch(PathBuf);
+        impl Drop for Scratch {
+            fn drop(&mut self) {
+                let _ = fs::remove_dir_all(&self.0);
+            }
+        }
+
+        let stamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let scratch = Scratch(
+            std::env::temp_dir().join(format!("sc-photo-test-{}-{stamp}", std::process::id())),
+        );
+        fs::create_dir(&scratch.0).unwrap();
+        set_screenshot_root(|| scratch.0.clone());
+        let first = "1".repeat(32);
+        let second = "2".repeat(32);
+        let blue = [0, 0, 255, 255];
+        let green = [0, 255, 0, 255];
+        let red = [255, 0, 0, 255];
+
+        let acknowledge = |id: &str, rgba: [u8; 4]| {
+            let nonce = request().unwrap();
+            captured(nonce, ScreenshotImage::new(1, 1, rgba.to_vec()));
+            confirm(nonce, id).unwrap().join().unwrap();
+        };
+
+        acknowledge(&first, blue);
+        let original = photo_path(&scratch.0, &first, false).unwrap();
+        let original_bytes = fs::read(&original).unwrap();
+        acknowledge(&first, red);
+        assert_eq!(fs::read(&original).unwrap(), original_bytes);
+        assert_eq!(read(&scratch.0, &first).unwrap().rgba, blue);
+
+        acknowledge(&second, green);
+        assert_eq!(read(&scratch.0, &second).unwrap().rgba, green);
+        assert_eq!(fs::read_dir(original.parent().unwrap()).unwrap().count(), 2);
+    }
 }
