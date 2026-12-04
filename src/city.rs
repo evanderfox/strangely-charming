@@ -15,10 +15,12 @@ pub struct City {
     burning_rubble: BlockKey,
     glass: BlockKey,
     ruin_finishes: [BlockKey; 8],
+    roof_chest: BlockKey,
 }
 impl City {
     pub fn new(r: &mut dyn Registrar) -> Self {
         Self {
+            roof_chest: r.block_key("minecraft:chest"),
             rubble: RUBBLE_PALETTES.map(|pair| pair.map(|id| r.block_key(id))),
             road_base: ["minecraft:gravel", "minecraft:cobbled_deepslate"]
                 .map(|id| r.block_key(id)),
@@ -263,6 +265,33 @@ impl City {
             c.set_block([bx + 4, 82, bz + 5], s[6]);
         }
     }
+    pub fn rooftop_cache(&self, scene: &mut Scene<'_>) {
+        let seed = scene.seed();
+        let pos = scene.pos();
+        if !roof_cache(seed, pos.x, pos.z) {
+            return;
+        }
+        let floor = 81 + floors(seed, pos.x, pos.z) * 6;
+        let [bx, bz] = [pos.x * 16, pos.z * 16];
+        let candidate = |scene: &Scene<'_>, min, max, excluded: Option<[i32; 3]>| {
+            (min..=max).flat_map(|x| (4..=11).map(move |z| (bx + x, bz + z)))
+                .find_map(|(x,z)| {
+                    let top = scene.top(x,z)?;
+                    let at = [x, top + 1, z];
+                    (top >= floor - 1 && top <= floor + 3
+                        && scene.solid([x, top, z])
+                        && scene.air(at) && scene.air([x, top + 2, z])
+                        && Some(at) != excluded).then_some(at)
+                })
+        };
+        if let Some(at) = candidate(scene, 4, 7, None)
+            && let Some(guard) = candidate(scene, 8, 11, Some(at))
+        {
+            let chest = scene.state(self.roof_chest);
+            crate::outerlands_cache::chest(scene, at, chest, 3);
+            crate::outerlands_cache::spawner(scene, guard, "minecraft:phantom", true);
+        }
+    }
     pub fn collapse(&self, scene: &mut Scene<'_>, city: &[bool; 256], air: BlockState) {
         let seed = scene.seed();
         let p = scene.pos();
@@ -497,6 +526,11 @@ pub fn plot(seed: i64, cx: i32, cz: i32) -> Plot {
         }
     }
     Plot::Building
+}
+
+pub fn roof_cache(seed: i64, cx: i32, cz: i32) -> bool {
+    regions::hash(seed ^ 0x50a3c, cx, cz) % 1000 < 2
+        && matches!(plot(seed, cx, cz), Plot::Building)
 }
 
 pub fn floors(seed: i64, cx: i32, cz: i32) -> i32 {

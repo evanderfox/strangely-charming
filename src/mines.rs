@@ -167,6 +167,10 @@ pub fn nearest(seed: i64, x: i32, z: i32) -> Option<Mine> {
         .flat_map(|a| (-8..=8).filter_map(move |b| site(seed, gx + a, gz + b)))
         .min_by_key(|m| (m.x as i64 - x as i64).pow(2) + (m.z as i64 - z as i64).pow(2))
 }
+pub fn cache_at(seed: i64, at: Pos, index: usize) -> bool {
+    index == 1 || (index == 2 && crate::outerlands_cache::selected(seed, at, 0x682ab, 46))
+}
+
 pub fn generate(b: &mut Brush) {
     let (bx, bz) = b.bounds();
     let seed = b.c.seed();
@@ -238,12 +242,20 @@ pub fn generate(b: &mut Brush) {
                 b.props([ex, y, ez], "ladder", &[("facing", "west")]);
                 b.set([ex, y, ez - 1], "air");
             }
-            for at in m.camps() {
+            for (index, at) in m.camps().into_iter().enumerate() {
                 let [x, y, z] = at;
                 b.set([x, y - 1, z], "strangely_charming:camp_residents");
                 b.props(at, "campfire", &[("lit", "true")]);
-                for dx in [-5, 5] {
-                    b.set([x + dx, y, z + 4], "strangely_charming:mine_cache");
+                if cache_at(seed, at, index) {
+                    b.chest([x - 5, y, z + 4], 2, false);
+                }
+                b.spawner([x + 5, y, z + 4], if index == 1 {
+                    "minecraft:wither_skeleton"
+                } else {
+                    "minecraft:husk"
+                }, true);
+                if index == 1 && crate::outerlands_cache::selected(seed, at, 0x4317e, 25) {
+                    b.set([x, y, z - 5], "strangely_charming:castle_boss");
                 }
             }
         }

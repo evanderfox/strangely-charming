@@ -212,24 +212,22 @@ pub fn prepare(h: &mut dyn ServerHost) {
     *BASELINES.write().unwrap() = baseline;
 }
 
-pub fn bonus(base: &str, random: u64) -> Option<(&'static str, i32)> {
-    use enchantments::{GROWTH, ICE_ASPECT, REPEL, SHULKING, TREASURE};
-    let candidates: &[&str] = match base {
-        "netherite_sword" | "netherite_axe" | "runebreaker" => &[ICE_ASPECT, REPEL],
-        "netherite_shovel" | "netherite_hoe" => &[GROWTH, REPEL],
-        "netherite_pickaxe" => &[REPEL],
-        "bow" | "crossbow" => &[SHULKING],
-        _ => return None,
+pub fn bonus(biome: usize, base: &str, random: u64) -> Option<(&'static str, i32)> {
+    use enchantments::{GROWTH, ICE_ASPECT, REPEL, SHULKING};
+    let (enchantment, maximum) = enchantments::regional_enchantment(biome)?;
+    let eligible = match enchantment {
+        GROWTH => matches!(base, "netherite_shovel" | "netherite_hoe"),
+        ICE_ASPECT => matches!(base, "netherite_sword" | "netherite_axe" | "runebreaker"),
+        REPEL => matches!(base, "netherite_sword" | "netherite_axe" | "runebreaker"
+            | "netherite_hoe" | "netherite_shovel" | "netherite_pickaxe"),
+        SHULKING => matches!(base, "bow" | "crossbow"),
+        _ => false,
     };
-    if random % 10 != 0 {
-        return None;
-    }
-    let name = candidates[((random >> 12) % candidates.len() as u64) as usize];
-    let (_, max) = TREASURE.into_iter().find(|&(id, _)| id == name)?;
-    Some((name, 1 + ((random >> 24) % max as u64) as i32))
+    (eligible && random % 10 == 0)
+        .then(|| (enchantment, 1 + ((random >> 24) % maximum as u64) as i32))
 }
 
-fn enchantments(gear_id: usize, random: u64) -> Compound {
+fn enchantments(biome: usize, gear_id: usize, random: u64) -> Compound {
     let baseline = BASELINES.read().unwrap();
     let mut enchants = baseline
         .get(gear_id)
@@ -257,13 +255,8 @@ fn enchantments(gear_id: usize, random: u64) -> Compound {
     let level = (max + 1 + ((random >> 44) % 3) as i32).min(10);
     enchants.insert(name.as_str().into(), Tag::Int(level));
     let base = GEAR[gear_id].base;
-    if let Some((id, level)) = bonus(base, random.rotate_left(23)) {
+    if let Some((id, level)) = bonus(biome, base, random.rotate_left(23)) {
         enchants.insert(id.into(), Tag::Int(level));
-    }
-    if base == "bow" {
-        for id in enchantments::ELDRITCH {
-            enchants.insert(id.into(), Tag::Int(1));
-        }
     }
     enchants
 }
@@ -288,30 +281,6 @@ pub fn marked(stack: &ItemStack) -> bool {
         stack.components().and_then(|c| c.as_nbt().get(&DATA.into())),
         Some(Tag::Compound(data)) if data.contains_key(&"sc_legendary".into())
     )
-}
-
-pub fn upgrade_bow(h: &dyn Host, stack: &mut ItemStack) -> bool {
-    if stack.item().id(h).owned_id() != "minecraft:bow" || !marked(stack) {
-        return false;
-    }
-    let mut levels = enchantments::levels(stack).cloned().unwrap_or_default();
-    if enchantments::ELDRITCH.iter().all(|&id| levels.contains_key(&id.into())) {
-        return false;
-    }
-    for id in enchantments::ELDRITCH {
-        levels.entry(id.into()).or_insert(Tag::Int(1));
-    }
-    stack.apply_components(&[("minecraft:enchantments".into(), Tag::Compound(levels))].into()).is_ok()
-}
-
-pub fn upgrade_carried_bows(h: &mut dyn ServerHost) {
-    for player in h.players().server_players() {
-        for (slot, mut stack) in player.inventory_slots(h).unwrap_or_default() {
-            if upgrade_bow(h, &mut stack) {
-                let _ = player.set_inventory_slot(h, slot, Some(stack));
-            }
-        }
-    }
 }
 
 pub fn style_existing(stack: &mut ItemStack, biome: usize, random: u64) {
@@ -347,7 +316,7 @@ pub(crate) fn roll(biome: usize, random: u64) -> Option<ItemStack> {
     })?;
     let gear = &GEAR[gear_id];
     let equip = (random >> 20) as usize % STYLES.len();
-    let enchantments = enchantments(gear_id, random.rotate_right(17));
+    let enchantments = enchantments(biome, gear_id, random.rotate_right(17));
     let name = crate::legendary_names::roll(biome, gear.noun, random);
     let mut stack = ItemStack::of(KEYS.get()?.get(gear_id)?[equip]);
     let mut components: Compound = [
@@ -429,35 +398,20 @@ pub fn fill(h: &dyn LevelHost, e: &mut ContainerLootFilledEvent<'_, '_>) {
     };
     let [x, y, z] = e.context.origin.map(|value| value.floor() as i32);
     let table = e.context.table;
-    let chance = if table == "strangely_charming:chests/overgrown_vault" {
-        4
-    } else if table.starts_with("strangely_charming:chests/misty_treasure") {
-        2
-    } else {
-        1
-    };
     let random = regions::hash(
         seed ^ i64::from(y).wrapping_mul(0x329bf17) ^ 0x4b485079,
         x,
         z,
     );
-    // One independent 2% book roll, without replacing the chest's native pools.
-    let book_random = regions::hash(seed ^ i64::from(y).wrapping_mul(0x329bf17) ^ 0x5343424f, x, z);
-    if book_random % 100 < 2 {
-        if let Some(book) = enchantments::book(regions::hash(book_random as i64, z, x)) {
-            e.drops.insert(0, book);
-        }
-    }
-    let biome = if let Some(biome) = preview {
-        biome
-    } else if table.starts_with("strangely_charming:chests/misty_") {
-        4
-    } else {
-        regions::at(seed, x.div_euclid(4) * 4, z.div_euclid(4) * 4)
-    };
-    if random % 100 < chance
+    let biome = preview
+        .or_else(|| crate::treasure::loot_biome(table))
+        .unwrap_or_else(|| regions::at(seed, x, z));
+    if random % 1000 < 4
         && let Some(item) = roll(biome, regions::hash(random as i64, z, x))
     {
+        e.drops.insert(0, item);
+    }
+    for item in crate::treasure::premium(biome, random, false).into_iter().rev() {
         e.drops.insert(0, item);
     }
     if e.context.dimension == LEVEL && e.context.block.is_some()

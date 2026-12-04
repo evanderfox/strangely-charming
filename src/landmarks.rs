@@ -252,8 +252,25 @@ const MATERIALS: &[&str] = &[
     "strangely_charming:ashlar_rune_surface",
     "strangely_charming:temple_ashlar_wall",
 ];
+pub fn site_cache(seed: i64, site: Site) -> bool {
+    let (salt, chance) = match site.kind {
+        Chambers => (0x1421f, 42),
+        Ship => (0x29751, 27),
+        Cairn => (0x1826a, 15),
+        Shrine => (0x133c2, 12),
+        Oasis => (0x82d91, 7),
+        _ => return false,
+    };
+    crate::outerlands_cache::selected(seed, site.center, salt, chance)
+}
+
+pub fn cairn_trial(site: Site) -> Pos {
+    add(site.center, [4, 1, 4])
+}
+
 pub struct Builder {
     keys: Vec<BlockKey>,
+    fixtures: [BlockKey; 2],
     retinue_seal: BlockKey,
     tree_keys: Vec<BlockKey>,
     vault: Rooms,
@@ -263,6 +280,8 @@ impl Builder {
     pub fn new(r: &mut dyn Registrar) -> Self {
         Self {
             keys: MATERIALS.iter().map(|s| r.block_key(s)).collect(),
+            fixtures: ["minecraft:chest", "strangely_charming:castle_boss"]
+                .map(|id| r.block_key(id)),
             retinue_seal: r.block_key(crate::briar_rituals::RETINUE_SEAL),
             tree_keys: crate::trees::STATES
                 .iter()
@@ -357,8 +376,20 @@ impl Builder {
                 continue;
             }
             match kind {
-                Chambers => self.jungle.place(c, site.center),
-                Ship => crate::ships::place(c, site.center),
+                Chambers => {
+                    self.jungle.place(c, site.center);
+                    for &offset in &self.jungle.caches {
+                        let at = add(site.center, offset);
+                        if site_cache(seed, site) {
+                            crate::outerlands_cache::spawner(
+                                c, add(at, [0, 0, -2]), "minecraft:cave_spider", true,
+                            );
+                        } else {
+                            c.set_block(at, states[0]);
+                        }
+                    }
+                }
+                Ship => crate::ships::place(c, site),
                 _ => {
                     for x in bx..bx + 16 {
                         for z in bz..bz + 16 {
@@ -369,6 +400,21 @@ impl Builder {
             }
             if matches!(kind, Cairn | Shrine) {
                 c.set_block(crate::briar_rituals::seal(site), c.state(self.retinue_seal));
+            }
+            if site_cache(seed, site) && matches!(kind, Cairn | Shrine | Oasis) {
+                let chest = c.state(self.fixtures[0]);
+                let at = add(site.center, if kind == Oasis { [0, 1, 12] } else { [4, 1, 0] });
+                let below = |[x, y, z]: Pos| [x, y - 1, z];
+                c.set_block(below(at), states[1]);
+                crate::outerlands_cache::chest(c, at, chest, 0);
+                if kind == Oasis {
+                    let guard = add(at, [2, 0, 0]);
+                    c.set_block(below(guard), states[1]);
+                    crate::outerlands_cache::spawner(c, guard, "minecraft:husk", true);
+                }
+            }
+            if kind == Cairn && crate::outerlands_cache::selected(seed, site.center, 0x494e1, 21) {
+                c.set_block(cairn_trial(site), c.state(self.fixtures[1]));
             }
             // Buried vaults retain their sealed archaeological entrance; no surface ladder.
             if kind == Chambers {

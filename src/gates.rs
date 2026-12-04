@@ -164,6 +164,10 @@ pub fn populate(h: &mut dyn ServerHost, caches: &[(Kind, Pos)]) {
         let Some(seed) = l.seed(&*h) else {
             continue;
         };
+        if let Some(cairn) = landmarks::destination(Kind::Cairn, seed, x, z) {
+            crate::dungeon_bosses::open_marker(h, l, landmarks::cairn_trial(cairn),
+                crate::dungeon_bosses::Boss::BriarPrior);
+        }
         let mut sites = landmarks::vaults_near(seed, x, z, 65);
         sites.extend(landmarks::destination(Kind::Chambers, seed, x, z));
         for site in sites {

@@ -18,6 +18,7 @@ pub fn register(r: &mut dyn Registrar) {
             "minecraft:mangrove_door".into(),
             r.block_key("minecraft:mangrove_door"),
         ));
+        keys.push(("minecraft:air".into(), r.block_key("minecraft:air")));
         keys.push((
             "minecraft:red_wool".into(),
             r.block_key("minecraft:red_wool"),
@@ -162,13 +163,32 @@ pub fn load(h: &mut dyn ServerHost) {
     }
     let _ = SHIPS.set(all);
 }
-pub fn place(c: &mut dyn ChunkAccess, center: [i32; 3]) {
-    let Some(ships) = SHIPS.get() else {
+pub fn place(c: &mut dyn ChunkAccess, site: crate::landmarks::Site) {
+    let (Some(ships), Some(keys)) = (SHIPS.get(), KEYS.get()) else {
         return;
     };
+    let center = site.center;
     let roll = crate::regions::hash(c.seed() ^ 0x519ab, center[0], center[2]);
-    for &(p, s) in &ships[roll as usize % 4].blocks {
-        c.set_block(crate::landmarks::add(center, p), s);
+    let ship = &ships[roll as usize % 4];
+    let has_cache = crate::landmarks::site_cache(c.seed(), site);
+    let chest = has_cache.then(|| ship.chests.iter().find(|(_, nbt)| {
+        matches!(nbt.get(&"LootTable".into()), Some(Tag::String(s)) if s.to_string_lossy() == "minecraft:chests/shipwreck_treasure")
+    }).or_else(|| ship.chests.first())).flatten().map(|entry| entry.0);
+    let guard = ship.chests.iter().find(|(pos, _)| chest.is_some_and(|cache| *pos != cache))
+        .map(|entry| entry.0);
+    let state = |c: &dyn ChunkAccess, id| c.state(keys.iter().find(|(name, _)| name == id).unwrap().1);
+    let air = state(c, "minecraft:air");
+    for &(local, block) in &ship.blocks {
+        let at = crate::landmarks::add(center, local);
+        if Some(local) == chest {
+            crate::outerlands_cache::chest(c, at, block, 0);
+        } else if Some(local) == guard {
+            crate::outerlands_cache::spawner(c, at, "minecraft:vindicator", true);
+        } else if ship.chests.iter().any(|(pos, _)| *pos == local) {
+            c.set_block(at, air);
+        } else {
+            c.set_block(at, block);
+        }
     }
 }
 

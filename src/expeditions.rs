@@ -4,6 +4,8 @@ use std::collections::{HashMap, HashSet};
 pub type Pos = [i32; 3];
 const IDS: &[&str] = &[
     "air",
+    "chest",
+    "spawner",
     "yellow_terracotta",
     "stone",
     "tuff",
@@ -136,6 +138,19 @@ impl Brush<'_> {
             self.c.set_block(p, state);
         }
     }
+    pub fn chest(&mut self, p: Pos, biome: usize, waterlogged: bool) {
+        let state = if waterlogged {
+            self.c.state_with(self.keys["minecraft:chest"], &[("waterlogged", "true")])
+        } else {
+            self.defaults["chest"]
+        };
+        crate::outerlands_cache::chest(self.c, p, state, biome);
+    }
+
+    pub fn spawner(&mut self, p: Pos, mob: &str, lit: bool) {
+        crate::outerlands_cache::spawner(self.c, p, mob, lit);
+    }
+
     pub fn column(&mut self, x: i32, z: i32, lo: i32, hi: i32, id: &str) {
         for y in lo..=hi {
             self.set([x, y, z], id);
@@ -271,6 +286,13 @@ pub fn tick(h: &mut dyn ServerHost, tick: u64) {
             if (a - x).abs() > 128 || (c - z).abs() > 128 {
                 continue;
             }
+            match r.kind {
+                0 => crate::dungeon_bosses::open_marker(h, l, [a, y, c - 5],
+                    crate::dungeon_bosses::Boss::StormSentinel),
+                1 => crate::dungeon_bosses::open_marker(h, l, [a - 7, 61, c + 7],
+                    crate::dungeon_bosses::Boss::DrownedForeman),
+                _ => {}
+            }
             for (pos, name) in chests(r) {
                 let want = format!("strangely_charming:{name}");
                 if l.block(h, pos).is_some_and(|b| b.id(h).owned_id() == want) {
@@ -317,13 +339,13 @@ pub fn tick(h: &mut dyn ServerHost, tick: u64) {
             }
             let slots: Vec<(String, Pos)> = match r.kind {
                 0 => [
-                    (-3, -2, "melee"),
-                    (3, -2, "archer"),
-                    (-3, 2, "shaman"),
-                    (3, 2, "melee"),
+                    (-3, -2, "minecraft:husk"),
+                    (3, -2, "minecraft:pillager"),
+                    (-3, 2, "minecraft:wither_skeleton"),
+                    (3, 2, "minecraft:husk"),
                 ]
                 .into_iter()
-                .map(|(dx, dz, _)| ("minecraft:husk".into(), [a + dx, y, c + dz]))
+                .map(|(dx, dz, mob)| (mob.into(), [a + dx, y, c + dz]))
                 .collect(),
                 _ => vec![
                     ("minecraft:illusioner".into(), [a - 4, y, c - 3]),
@@ -349,7 +371,7 @@ pub fn tick(h: &mut dyn ServerHost, tick: u64) {
                         m.set_persistence_required(h);
                         m.restrict_to(h, r.at, if r.kind == 1 { 10 } else { 18 });
                     }
-                    if r.kind == 0 {
+                    if r.kind == 0 && id == "minecraft:husk" {
                         e.add_tag(h, "sc_kobold_den_guard");
                         crate::dens::on_join(h, e);
                     }

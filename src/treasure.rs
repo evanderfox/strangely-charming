@@ -87,12 +87,6 @@ fn append_counted_pool(
     }
 }
 
-const COMMON: &[Drop] = &[
-    ("strangely_charming:rune_iron", 2, 4, 30_00),
-    ("minecraft:torch", 8, 20, 40_00),
-    ("minecraft:arrow", 8, 20, 35_00),
-];
-
 type Drop = (&'static str, u32, u32, u64);
 const REGIONAL: [&[Drop]; 5] = [
     &[
@@ -100,7 +94,6 @@ const REGIONAL: [&[Drop]; 5] = [
         ("strangely_charming:red_mud", 4, 30, 25_00),
         ("strangely_charming:red_briar_seeds", 2, 10, 22_00),
         ("strangely_charming:temple_ashlar_bricks", 4, 16, 22_00),
-        ("strangely_charming:rune_chisel", 1, 1, 12_00),
         ("strangely_charming:woodcutter", 1, 1, 12_00),
         ("minecraft:fire_charge", 6, 12, 18_00),
         ("minecraft:firework_rocket", 4, 20, 18_00),
@@ -110,7 +103,6 @@ const REGIONAL: [&[Drop]; 5] = [
     &[
         ("minecraft:echo_shard", 1, 1, 18_00),
         ("minecraft:enchanted_book", 1, 1, 10_000 * 10 / 89),
-        ("minecraft:beacon", 1, 1, 40),
         ("minecraft:netherite_scrap", 1, 1, 15_00),
         ("minecraft:splash_potion", 1, 2, 20_00),
         ("strangely_charming:calcite_bricks", 4, 20, 25_00),
@@ -131,7 +123,6 @@ const REGIONAL: [&[Drop]; 5] = [
         ("minecraft:sniffer_egg", 1, 1, 40),
     ],
     &[
-        ("strangely_charming:rune_dust_block", 1, 1, 15_00),
         ("strangely_charming:asphalt", 8, 64, 25_00),
         ("strangely_charming:painted_asphalt", 2, 15, 20_00),
         ("strangely_charming:rubble", 1, 2, 14_00),
@@ -171,15 +162,16 @@ static KEYS: std::sync::OnceLock<std::collections::BTreeMap<&str, ItemKey>> =
 
 pub fn register(r: &mut dyn Registrar) {
     KEYS.get_or_init(|| {
-        COMMON.iter().chain(REGIONAL.iter().flat_map(|rows| rows.iter()))
-            .map(|row| row.0).chain(BANNERS.iter().copied())
+        REGIONAL.iter().flat_map(|rows| rows.iter()).map(|row| row.0)
+            .chain(BANNERS.iter().copied())
+            .chain(["strangely_charming:runebreaker", "minecraft:bow"])
             .map(|id| (id, r.item_key(id))).collect()
     });
 }
 
 pub fn regional(biome: usize, seed: u64, drops: &mut Vec<ItemStack>) {
     let Some(keys) = KEYS.get() else { return };
-    for (i, &(id, low, high, chance)) in COMMON.iter().chain(REGIONAL[biome]).enumerate() {
+    for (i, &(id, low, high, chance)) in REGIONAL[biome].iter().enumerate() {
         let roll = crate::regions::hash(seed as i64, biome as i32, i as i32);
         if roll % 10_000 >= chance {
             continue;
@@ -200,7 +192,7 @@ pub fn regional(biome: usize, seed: u64, drops: &mut Vec<ItemStack>) {
         } else if id == "minecraft:firework_rocket" {
             Some(("minecraft:fireworks", [("flight_duration".into(), Tag::Byte(3))].into()))
         } else if id == "minecraft:enchanted_book" {
-            Some(("minecraft:stored_enchantments", [("minecraft:soul_speed".into(), Tag::Int(1 + (roll >> 38) as i32 % 3))].into()))
+            Some(("minecraft:stored_enchantments", [("minecraft:soul_speed".into(), Tag::Int(1 + ((roll >> 38) % 3) as i32))].into()))
         } else {
             None
         };
@@ -219,4 +211,74 @@ pub fn regional(biome: usize, seed: u64, drops: &mut Vec<ItemStack>) {
     if biome == 1 && roll % 100 < 3 {
         drops.push(ItemStack::of(keys[BANNERS[((roll >> 32) as usize) % BANNERS.len()]]));
     }
+}
+
+pub fn exploration_table(biome: usize) -> String {
+    format!("strangely_charming:chests/outerlands/{}_exploration", crate::regions::NAMES[biome])
+}
+
+pub fn boss_table(biome: usize) -> String {
+    format!("strangely_charming:chests/outerlands/{}_boss", crate::regions::NAMES[biome])
+}
+
+pub fn loot_biome(table: &str) -> Option<usize> {
+    let name = table.strip_prefix("strangely_charming:chests/")?;
+    if let Some(zone) = name.strip_prefix("outerlands/")
+        .and_then(|id| id.strip_suffix("_exploration").or_else(|| id.strip_suffix("_boss")))
+    {
+        return crate::regions::NAMES.iter().position(|name| *name == zone);
+    }
+    match name {
+        "overgrown_vault" | "buried_chambers" => Some(0),
+        "castle_cache" | "castle_treasure" => Some(1),
+        "kobold_den" | "mine_cache" => Some(2),
+        "sewer_cache" => Some(3),
+        _ if name.starts_with("misty_") => Some(4),
+        _ => None,
+    }
+}
+
+fn enchanted_item(
+    keys: &std::collections::BTreeMap<&str, ItemKey>,
+    id: &str,
+    title: Option<&str>,
+    enchantments: impl IntoIterator<Item = (&'static str, i32)>,
+) -> Option<ItemStack> {
+    let mut stack = ItemStack::of(*keys.get(id)?);
+    let levels = enchantments.into_iter().map(|(key, rank)| (key.into(), Tag::Int(rank))).collect();
+    let mut components: Compound = [("minecraft:enchantments".into(), Tag::Compound(levels))].into();
+    if let Some(name) = title {
+        components.insert("minecraft:custom_name".into(), crate::writing_desk::literal_title(name, Some("dark_purple")));
+    }
+    stack.apply_components(&components).ok()?;
+    Some(stack)
+}
+
+pub fn premium(biome: usize, seed: u64, boss: bool) -> Vec<ItemStack> {
+    let mut drops = Vec::new();
+    let book_odds = [400, 1400, 1400, 0, 350][biome];
+    let scale = if boss { 3 } else { 1 };
+    let roll = crate::regions::hash(seed as i64, 0x5343, 1);
+    if roll % 10_000 < book_odds * scale
+        && let Some(book) = crate::enchantments::book(biome, roll)
+    {
+        drops.push(book);
+    }
+    let Some(keys) = KEYS.get() else { return drops };
+    let tool = crate::regions::hash(seed as i64, 0x5343, 2);
+    if tool % 10_000 < 250 * scale
+        && let Some(stack) = enchanted_item(keys, "strangely_charming:runebreaker", None, [
+            ("minecraft:efficiency", 3 + ((tool >> 32) % 3) as i32),
+            ("minecraft:unbreaking", 2 + ((tool >> 39) % 2) as i32),
+        ])
+    {
+        drops.push(stack);
+    }
+    if biome == 2 && crate::regions::hash(seed as i64, 0x5343, 3) % 10_000 < 300 * scale
+        && let Some(stack) = enchanted_item(keys, "minecraft:bow", Some("Eldritch Bow"),
+            crate::enchantments::ELDRITCH.map(|id| (id, 1)))
+    {
+        drops.push(stack);
+    }
+    drops
 }

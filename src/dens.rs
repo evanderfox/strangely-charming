@@ -4,6 +4,10 @@ use crate::{
     regions,
 };
 use mod_api::*;
+
+pub fn cache(seed: i64, den: Den) -> bool {
+    crate::outerlands_cache::selected(seed, [den.x, den.y, den.z], 0x59c13, 12)
+}
 const GUARD: &str = "sc_kobold_den_guard";
 #[derive(Clone, Copy, Debug)]
 pub struct Den {
@@ -78,8 +82,11 @@ impl Caves {
             }
         }
         c.set_block([d.x, d.y - 1, d.z], s[2]);
-        for dx in [-2, 2] {
-            c.set_block([d.x + dx, d.y, d.z + 2], s[3]);
+        crate::outerlands_cache::spawner(
+            c, [d.x - 2, d.y, d.z - 2], "minecraft:husk", false,
+        );
+        if cache(c.seed(), d) {
+            c.set_block([d.x + 2, d.y, d.z + 2], s[3]);
         }
     }
 }

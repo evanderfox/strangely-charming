@@ -6,52 +6,9 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "minecraft:chests/abandoned_mineshaft"
+          "value": "strangely_charming:chests/outerlands/briar_fields_exploration"
         }
       ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "strangely_charming:rune_dust",
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": {
-              "type": "minecraft:uniform",
-              "min": 3,
-              "max": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "strangely_charming:return_ruby"
-        }
-      ],
-      "condition": {
-        "type": "minecraft:random_chance",
-        "chance": 0.015
-      }
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "strangely_charming:rune_pearl"
-        }
-      ],
-      "condition": {
-        "type": "minecraft:random_chance",
-        "chance": 0.25
-      }
     }
   ]
 }

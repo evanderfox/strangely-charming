@@ -6,59 +6,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "minecraft:chests/abandoned_mineshaft"
-        }
-      ]
-    },
-    {
-      "rolls": {
-        "type": "minecraft:uniform",
-        "min": 5,
-        "max": 8
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "strangely_charming:rune_pearl",
-          "weight": 3,
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "strangely_charming:rune_dust",
-          "weight": 8,
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 8
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "condition": {
-        "type": "minecraft:random_chance",
-        "chance": 0.015
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "strangely_charming:return_ruby"
+          "value": "strangely_charming:chests/outerlands/moonhollow_exploration"
         }
       ]
     }

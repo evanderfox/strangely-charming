@@ -1402,11 +1402,7 @@ pub fn end_city(e: &mut LootTableLoadEvent<'_>) {
     pool["condition"] = condition;
     pool["entries"] = vec![entry].into();
     if let Some(pools) = e.table["pools"].as_array_mut() {
-        let mut returning = pool.clone();
-        returning["entries"][0]["name"] = RETURNING.into();
-        returning["condition"]["chance"] = 0.1.into();
         pools.push(pool);
-        pools.push(returning);
     }
 }
 
@@ -1507,6 +1503,8 @@ pub fn register(r: &mut dyn Registrar) {
     let mut keys = BTreeMap::new();
     for (pristine, worn, maximum, rosewater_repairs) in [
         (RETURNING, RETURNING_WORN, RETURN_USES, true),
+        (SHIELDING, SHIELDING_WORN, SHIELD_USES, true),
+        (TRANSPOSE, TRANSPOSE_WORN, TRANSPOSE_USES, false),
     ] {
         let pair = [r.item_key(pristine), r.item_key(worn)];
         for key in pair {

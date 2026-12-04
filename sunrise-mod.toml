@@ -1,7 +1,7 @@
 
 id = "strangely_charming"
 name = "Strangely Charming"
-version = "1.0.3"
+version = "1.0.4"
 side = "both"
 api = "0.2"
 capabilities = ["registries"]

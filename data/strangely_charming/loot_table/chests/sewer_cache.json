@@ -6,44 +6,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "minecraft:chests/abandoned_mineshaft"
-        }
-      ]
-    },
-    {
-      "rolls": {
-        "type": "minecraft:uniform",
-        "min": 3,
-        "max": 6
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "strangely_charming:rune_dust",
-          "weight": 4,
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 5
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "condition": {
-        "type": "minecraft:random_chance",
-        "chance": 0.015
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "strangely_charming:return_ruby"
+          "value": "strangely_charming:chests/outerlands/blighted_city_exploration"
         }
       ]
     }

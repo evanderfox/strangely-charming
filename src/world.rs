@@ -396,6 +396,7 @@ impl ChunkGenerator for Outerlands {
             }
             self.city.embers(&mut scene);
             self.city.lamps(&mut scene);
+            self.city.rooftop_cache(&mut scene);
         } else {
             self.generate(&mut scene);
         }

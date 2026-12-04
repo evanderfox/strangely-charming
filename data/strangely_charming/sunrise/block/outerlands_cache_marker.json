@@ -1,0 +1,28 @@
+{
+  "template": "minecraft:stone_bricks",
+  "item": false,
+  "state_properties": {
+    "region": {
+      "type": "enum",
+      "values": [
+        "briar_fields",
+        "moonhollow",
+        "thunderwaste",
+        "blighted_city",
+        "roseveil"
+      ]
+    },
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ]
+    },
+    "wet": {
+      "type": "boolean"
+    }
+  }
+}

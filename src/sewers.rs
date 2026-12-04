@@ -86,6 +86,15 @@ pub fn nearest(seed: i64, x: i32, z: i32, res: bool) -> Option<[i32; 3]> {
             }
         })
 }
+pub fn reservoir_cache(seed: i64, gx: i32, gz: i32) -> bool {
+    crate::regions::hash(seed ^ 0x29d8a, gx, gz) % 100 < 16
+}
+
+pub fn branch_cache(seed: i64, gx: i32, gz: i32) -> bool {
+    crate::regions::hash(seed ^ 0x715, gx, gz) % 7 == 0
+        && crate::regions::hash(seed ^ 0x78f19, gx, gz) % 100 < 2
+}
+
 pub fn generate(b: &mut Brush) {
     let (bx, bz) = b.bounds();
     let seed = b.c.seed();
@@ -229,18 +238,32 @@ pub fn generate(b: &mut Brush) {
                     }
                 }
                 b.set([cx, 54, cz], "strangely_charming:reservoir_residents");
-                b.set([cx - 9, 61, cz + 9], "strangely_charming:sewer_cache");
-                b.set([cx + 6, 57, cz - 6], "strangely_charming:sewer_cache");
+                if reservoir_cache(seed, gx, gz) {
+                    b.chest([cx - 9, 61, cz + 9], 3, false);
+                    if crate::regions::hash(seed ^ 0x42f7c, gx, gz) % 4 == 0 {
+                        b.column(cx + 6, cz - 6, 55, 56, "tuff_bricks");
+                        b.chest([cx + 6, 57, cz - 6], 3, true);
+                    }
+                    // Enough dry space for the trial and its target to appear.
+                    for dx in -9..=-5 {
+                        for dz in 5..=9 {
+                            b.set([cx + dx, 60, cz + dz], "tuff_bricks");
+                        }
+                    }
+                    if crate::regions::hash(seed ^ 0x150f, gx, gz) % 3 == 0 {
+                        b.set([cx - 7, 61, cz + 7], "strangely_charming:castle_boss");
+                    }
+                }
             }
-            if !res && regions::hash(seed ^ 0x5912, gx, gz) % 5 == 0 {
+            if !res && (regions::hash(seed ^ 0x5912, gx, gz) % 5 == 0 || branch_cache(seed, gx, gz)) {
                 b.set(
                     [cx - 2, 60, cz + 2],
                     "strangely_charming:zombie_spawner_marker",
                 );
                 b.set([cx - 2, 61, cz + 2], "pale_moss_carpet");
             }
-            if !res && regions::hash(seed ^ 0x715, gx, gz) % 7 == 0 {
-                b.set([cx + 2, 61, cz + 2], "strangely_charming:sewer_cache");
+            if !res && branch_cache(seed, gx, gz) {
+                b.chest([cx + 2, 61, cz + 2], 3, false);
             }
             if manhole(seed, gx, gz) {
                 // Preserve the surface manhole experience; ladder rests on a dry bank.

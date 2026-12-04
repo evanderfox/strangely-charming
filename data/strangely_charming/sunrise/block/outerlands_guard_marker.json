@@ -1,0 +1,20 @@
+{
+  "template": "minecraft:stone_bricks",
+  "item": false,
+  "state_properties": {
+    "guard": {
+      "type": "enum",
+      "values": [
+        "husk",
+        "wither_skeleton",
+        "vindicator",
+        "cave_spider",
+        "phantom",
+        "bogged"
+      ]
+    },
+    "lit_room": {
+      "type": "boolean"
+    }
+  }
+}

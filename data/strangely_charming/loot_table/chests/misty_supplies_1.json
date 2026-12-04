@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "strangely_charming:chests/misty_supplies"
+          "value": "strangely_charming:chests/outerlands/roseveil_exploration"
         }
       ]
     }

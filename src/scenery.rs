@@ -26,6 +26,7 @@ pub struct Scenery {
     keys: Vec<BlockKey>,
     caves: crate::dens::Caves,
     harpist: BlockKey,
+    spring_chest: BlockKey,
 }
 pub const HOODOO_SPACING: i32 = crate::hoodoos::SPACING;
 pub fn hoodoo(seed: i64, gx: i32, gz: i32) -> Option<[i32; 3]> {
@@ -80,6 +81,10 @@ pub fn pond(seed: i64, gx: i32, gz: i32) -> Option<Pond> {
         kind,
     })
 }
+pub fn spring_cache(seed: i64, p: Pond) -> bool {
+    p.kind == 4 && crate::outerlands_cache::selected(seed, [p.x, p.level, p.z], 0x19771, 13)
+}
+
 pub fn in_pond(seed: i64, x: i32, z: i32, margin: i32) -> bool {
     for gx in x.div_euclid(96) - 1..=x.div_euclid(96) + 1 {
         for gz in z.div_euclid(96) - 1..=z.div_euclid(96) + 1 {
@@ -100,6 +105,7 @@ impl Scenery {
         Self {
             keys: IDS.iter().map(|id| r.block_key(id)).collect(),
             harpist: r.block_key("strangely_charming:grand_harpist_statue"),
+            spring_chest: r.block_key("minecraft:chest"),
             caves: crate::dens::Caves::new(r),
         }
     }
@@ -221,6 +227,20 @@ impl Scenery {
                             c.set_block([x, top, z], s[if p.kind == 4 { 14 } else { 16 }]);
                         }
                     }
+                }
+                if spring_cache(seed, p) {
+                    // Extend the plinth toward the pools without obscuring the harpist.
+                    for dx in 3..=8 {
+                        for dz in -1..=2 {
+                            c.set_block([p.x + dx, p.level, p.z + dz], s[9]);
+                            c.set_block([p.x + dx, p.level + 1, p.z + dz], s[7]);
+                        }
+                    }
+                    let chest = c.state(self.spring_chest);
+                    crate::outerlands_cache::chest(c, [p.x + 7, p.level + 1, p.z + 1], chest, 4);
+                    crate::outerlands_cache::spawner(
+                        c, [p.x + 4, p.level + 1, p.z - 1], "minecraft:bogged", true,
+                    );
                 }
                 if p.kind == 4 {
                     for &([dx, dy, dz], part) in crate::harp_statue_parts::PARTS_2 {

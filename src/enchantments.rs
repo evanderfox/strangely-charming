@@ -86,19 +86,24 @@ pub fn reset() {
     SHULKING_SOUND.store(0, Ordering::Relaxed);
 }
 
-pub fn book(random: u64) -> Option<ItemStack> {
-    let (name, max) = TREASURE[(random as usize) % TREASURE.len()];
+pub fn regional_enchantment(biome: usize) -> Option<(&'static str, i32)> {
+    match biome {
+        0 => Some(TREASURE[0]),
+        1 => Some(TREASURE[1]),
+        2 => Some(TREASURE[2]),
+        4 => Some(TREASURE[3]),
+        _ => None,
+    }
+}
+
+pub fn book(biome: usize, random: u64) -> Option<ItemStack> {
+    let (name, max) = regional_enchantment(biome)?;
     let level = 1 + ((random >> 16) % max as u64) as i32;
     let mut book = ItemStack::of(*BOOK.get()?);
     let stored = [(name.into(), Tag::Int(level))].into();
     book.apply_components(
-        &[(
-            "minecraft:stored_enchantments".into(),
-            Tag::Compound(stored),
-        )]
-        .into(),
-    )
-    .ok()?;
+        &[("minecraft:stored_enchantments".into(), Tag::Compound(stored))].into(),
+    ).ok()?;
     Some(book)
 }
 

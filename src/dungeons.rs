@@ -30,6 +30,10 @@ const RC40_ARCANE_BOSS_EXIT: Pos = [50, 12, 59];
 const OLD_ONION_ARRIVAL: Pos = [87, 15, -45];
 const OLD_ONION_EXIT: Pos = [92, 15, -45];
 const OLD_ARCANE_BUTTON: Pos = [-92, 13, -69];
+const ARCANE_CACHE_GUARDS: [Pos; 8] = [
+    [-74, 12, -69], [-68, 12, -56], [-74, 12, -21], [-68, 12, -8],
+    [-74, 12, 27], [-68, 12, 40], [5, 12, 55], [65, 5, 60],
+];
 static RUNTIME: LazyLock<Mutex<Runtime>> = LazyLock::new(Mutex::default);
 static TICKETS: OnceLock<TicketController> = OnceLock::new();
 static SAVES: AtomicU64 = AtomicU64::new(0);
@@ -482,6 +486,14 @@ impl Install {
         // neighbors. Restore the source wall properties after every tile is in.
         if self.restore_wall_tile(h, level, layout)? {
             return Ok(false);
+        }
+        if self.site.kind == Kind::Arcane {
+            for (index, offset) in ARCANE_CACHE_GUARDS.into_iter().enumerate() {
+                let kind = if index % 3 == 0 { "minecraft:breeze" } else { "minecraft:bogged" };
+                if !crate::outerlands_cache::room_spawner(h, level, self.site.at(offset), kind) {
+                    return Err(format!("could not place a cache guard at {offset:?}"));
+                }
+            }
         }
         if !bosses::init(h, level, self.site.at(layout.boss), self.site.boss()) {
             return Err("could not configure the trial spawner".into());

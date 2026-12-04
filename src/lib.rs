@@ -108,6 +108,8 @@ mod temple_exit;
 mod ashlar_brazier;
 pub mod moonstone;
 mod treasure;
+mod outerlands_combat;
+mod outerlands_cache;
 mod trees;
 mod tumbleweeds;
 mod wildlife;
@@ -279,6 +281,7 @@ impl Hooks for BriarFields {
     fn server_about_to_start(&self, h: &mut dyn ServerHost, _: &mut ServerAboutToStartEvent) {
         progression::reset();
         onboarding::reset();
+        outerlands_cache::reset();
         writing_desk::reset();
         table_saw::reset();
         graves::reset();
@@ -461,23 +464,23 @@ impl Hooks for BriarFields {
     }
     fn screen_mouse_button_pressed_pre(
         &self,
-        h: &dyn ClientHost,
+        h: & dyn ClientHost,
         e: &mut ScreenMouseButtonPressedPreEvent<'_>,
     ) -> Flow {
         if legacy_tools::inventory_mouse(h, e) == Flow::Cancel { return Flow::Cancel; }
         if writing_desk::press(h, e) == Flow::Cancel { return Flow::Cancel; }
         journal::click(h, e)
     }
-    fn screen_mouse_scrolled_pre(&self,h:&dyn ClientHost,e:&mut ScreenMouseScrolledPreEvent<'_>)->Flow {
+    fn screen_mouse_scrolled_pre(&self,h:& dyn ClientHost,e:&mut ScreenMouseScrolledPreEvent<'_>)->Flow {
         if table_saw::scroll(h, e) == Flow::Cancel { return Flow::Cancel; }
         journal::wheel(h,e)
     }
-    fn screen_mouse_dragged_pre(&self, h: &dyn ClientHost, e: &mut ScreenMouseDraggedPreEvent<'_>) -> Flow {
+    fn screen_mouse_dragged_pre(&self, h: & dyn ClientHost, e: &mut ScreenMouseDraggedPreEvent<'_>) -> Flow {
         if writing_desk::drag(e) == Flow::Cancel { return Flow::Cancel; }
         if table_saw::drag(h, e) == Flow::Cancel { return Flow::Cancel; }
         journal::drag(h, e)
     }
-    fn screen_mouse_button_released_pre(&self, _: &dyn ClientHost, e: &mut ScreenMouseButtonReleasedPreEvent<'_>) -> Flow {
+    fn screen_mouse_button_released_pre(&self, _: & dyn ClientHost, e: &mut ScreenMouseButtonReleasedPreEvent<'_>) -> Flow {
         writing_desk::release(e);
         table_saw::release(e);
         journal::release(e);
@@ -485,7 +488,7 @@ impl Hooks for BriarFields {
     }
     fn screen_char_typed_pre(
         &self,
-        h: &dyn ClientHost,
+        h: & dyn ClientHost,
         e: &mut ScreenCharTypedPreEvent<'_>,
     ) -> Flow {
         if writing_desk::character(e) == Flow::Cancel { return Flow::Cancel; }
@@ -493,7 +496,7 @@ impl Hooks for BriarFields {
     }
     fn screen_key_pressed_pre(
         &self,
-        h: &dyn ClientHost,
+        h: & dyn ClientHost,
         e: &mut ScreenKeyPressedPreEvent<'_>,
     ) -> Flow {
         if legacy_tools::inventory_key(h, e) == Flow::Cancel { return Flow::Cancel; }
@@ -643,6 +646,7 @@ impl Hooks for BriarFields {
     }
     fn chunk_unload(&self, _: &mut dyn ServerHost, event: &mut ChunkUnloadEvent<'_>) {
         moonstone::unload(event);
+        outerlands_cache::unload(event);
     }
     fn level_tick_pre(&self, host: HostSide<'_>, event: &mut LevelTickPreEvent) {
         if let HostSide::Server(host) = host { moonstone::tick(host, event.level); }
@@ -657,6 +661,7 @@ impl Hooks for BriarFields {
     fn chunk_load(&self, h: &mut dyn ServerHost, e: &mut ChunkLoadEvent<'_>) {
         moonstone::load(e);
         self.rubble.loaded(h, e);
+        outerlands_cache::load(e);
     }
     fn block_entity_type_add_blocks(
         &self,
@@ -849,7 +854,11 @@ impl Hooks for BriarFields {
         can_dig(h, e.pos)
     }
     fn entity_join_level(&self, h: &mut dyn ServerHost, e: &mut EntityJoinLevelEvent<'_>) -> Flow {
-        if ancient_columns::is_cap_drop(h, e.subject) { Flow::Cancel } else { Flow::Continue }
+        if ancient_columns::is_cap_drop(h, e.subject) {
+            return Flow::Cancel;
+        }
+        outerlands_combat::on_join(h, e);
+        Flow::Continue
     }
     fn entity_place(&self, h: &mut dyn ServerHost, e: &mut EntityPlaceEvent) -> Flow {
         ancient_columns::place(h, e)
@@ -939,6 +948,7 @@ impl Hooks for BriarFields {
         dungeons::register(r);
         charmonium_music::register(r);
         treasure::register(r);
+        outerlands_cache::register(r);
         let terrain = terrain::Terrain::new(r);
         let _ = self.caches.set(terrain.caches());
         let generator = world::Outerlands::new(r, terrain);
@@ -1303,6 +1313,7 @@ impl Hooks for BriarFields {
         progression::enforce_outerlands_entry(h);
         briar_rituals::tick(h, tick);
         dens::tick(h, tick);
+        outerlands_cache::tick(h);
         expeditions::tick(h, tick);
         if let Some(caches) = self.caches.get() {
             gates::populate(h, caches);

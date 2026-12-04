@@ -281,12 +281,7 @@ fn relic(site: &Basin, floor: usize) -> mod_json::Value {
         .iter()
         .map(|(id, level)| (format!("minecraft:{id}"), i32::from(*level)))
         .collect();
-    if relic.item == "bow" {
-        for id in crate::enchantments::ELDRITCH {
-            enchants.insert(id.to_owned(), 1);
-        }
-    }
-    if let Some((id, level)) = legendary::bonus(&relic.item, n.rotate_left(23)) {
+    if let Some((id, level)) = legendary::bonus(4, &relic.item, n.rotate_left(23)) {
         enchants.insert(id.to_owned(), level);
     }
     mod_json::json!({
@@ -486,7 +481,6 @@ pub fn drops(h: &mut dyn ServerHost, e: &mut LivingDropsEvent<'_>) {
     for drop in e.drops.iter_mut() {
         if legendary::marked(&drop.stack) {
             let [x, y, z] = drop.position.map(|value| value.floor() as i32);
-            legendary::upgrade_bow(h, &mut drop.stack);
             legendary::style_existing(&mut drop.stack, 4, regions::hash(i64::from(y), x, z));
             drop.age = ItemDrop::UNLIMITED_LIFETIME;
         }

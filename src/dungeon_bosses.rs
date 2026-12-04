@@ -1,4 +1,4 @@
-//! The three authored encounters use vanilla TrialSpawner tracking.
+//! Outerlands bosses use vanilla TrialSpawner tracking.
 use crate::{LEVEL, charmonium_music::DISCS, dev_compat::{EntitySnapshot as _, OwnedResourceId as _}, legendary};
 use mod_api::*;
 
@@ -15,6 +15,9 @@ pub enum Boss {
     Castellan,
     Underwarden,
     Tempest,
+    BriarPrior,
+    StormSentinel,
+    DrownedForeman,
 }
 
 impl Boss {
@@ -23,6 +26,9 @@ impl Boss {
             Self::Castellan => ("illusioner", "Moonhollow Castellan", 1),
             Self::Underwarden => ("illusioner", "The Pale Underwarden", 1),
             Self::Tempest => ("breeze", "The Roseveil Tempest", 4),
+            Self::BriarPrior => ("evoker", "The Briar Prior", 0),
+            Self::StormSentinel => ("wither_skeleton", "Thunderwaste Sentinel", 2),
+            Self::DrownedForeman => ("drowned", "The Drowned Foreman", 3),
         }
     }
 
@@ -32,6 +38,7 @@ impl Boss {
             Self::Castellan => "tower",
             Self::Underwarden => mob,
             Self::Tempest => "breeze",
+            Self::BriarPrior | Self::StormSentinel | Self::DrownedForeman => mob,
         };
         format!("{PREFIX}{kind}/{biome}/{x}/{y}/{z}")
     }
@@ -46,19 +53,34 @@ pub fn init(host: &mut dyn ServerHost, level: LevelRef, at: Pos, boss: Boss) -> 
     let tag = boss.tag(at);
     // Ominous is set from the start to rule out a second fight on the normal
     // cooldown. Both configs use the same mob and have no ominous projectiles.
-    let gear = if mob == "illusioner" {
-        r#",equipment:{mainhand:{id:"minecraft:bow",count:1}},drop_chances:{mainhand:0.0f}"#
-    } else { "" };
+    let gear = match mob {
+        "illusioner" => r#",equipment:{mainhand:{id:"minecraft:bow",count:1}},drop_chances:{mainhand:0.0f}"#,
+        "wither_skeleton" => r#",equipment:{mainhand:{id:"minecraft:iron_sword",count:1}},drop_chances:{mainhand:0.0f}"#,
+        "drowned" => r#",equipment:{mainhand:{id:"minecraft:trident",count:1}},drop_chances:{mainhand:0.0f}"#,
+        _ => "",
+    };
     let entity = format!(
         r#"{{id:"minecraft:{mob}",CustomName:{{text:"{name}",color:"light_purple"}},CustomNameVisible:1b,Tags:["{tag}","sc_expedition_resident"],Health:96.0f,attributes:[{{id:"minecraft:max_health",base:96.0d}},{{id:"minecraft:scale",base:{SCALE}d}}],PersistenceRequired:1b,CanPickUpLoot:0b{gear}}}"#
     );
+    let rules = "custom_spawn_rules:{block_light_limit:{min_inclusive:0,max_inclusive:15},sky_light_limit:{min_inclusive:0,max_inclusive:15}}";
+    let spawn = format!("{{entity:{entity},{rules}}}");
     let config = format!(
-        r#"{{spawn_range:2,total_mobs:1.0f,simultaneous_mobs:1.0f,total_mobs_added_per_player:0.0f,simultaneous_mobs_added_per_player:0.0f,ticks_between_spawn:20,spawn_potentials:[{{data:{{entity:{entity}}},weight:1}}],loot_tables_to_eject:[],items_to_drop_when_ominous:"{EMPTY_REWARD}"}}"#
+        r#"{{spawn_range:2,total_mobs:1.0f,simultaneous_mobs:1.0f,total_mobs_added_per_player:0.0f,simultaneous_mobs_added_per_player:0.0f,ticks_between_spawn:20,spawn_potentials:[{{data:{spawn},weight:1}}],loot_tables_to_eject:[],items_to_drop_when_ominous:"{EMPTY_REWARD}"}}"#
     );
     let _ = host.commands().run_command(&format!(
-        "execute in {LEVEL} run setblock {x} {y} {z} {SPAWNER}[ominous=true,trial_spawner_state=waiting_for_players]{{required_player_range:9,target_cooldown_length:{COOLDOWN},normal_config:{config},ominous_config:{config},spawn_data:{{entity:{entity}}}}}"
+        "execute in {LEVEL} run setblock {x} {y} {z} {SPAWNER}[ominous=true,trial_spawner_state=waiting_for_players]{{required_player_range:9,target_cooldown_length:{COOLDOWN},normal_config:{config},ominous_config:{config},spawn_data:{spawn}}}"
     ));
     trial(host, level, at)
+}
+
+pub fn open_marker(host: &mut dyn ServerHost, level: LevelRef, at: Pos, boss: Boss) {
+    if level.block(host, at).is_some_and(|block|
+        block.id(host).owned_id() == "strangely_charming:castle_boss")
+    {
+        init(host, level, at, boss);
+    } else if protection(host, level, at) {
+        refresh(host, level, at, None);
+    }
 }
 
 pub fn trial(host: &dyn Host, level: LevelRef, at: Pos) -> bool {
@@ -166,6 +188,9 @@ fn spawned_by(host: &dyn ServerHost, entity: EntityRef) -> Option<(Boss, LevelRe
         "tower" => Boss::Castellan,
         "illusioner" => Boss::Underwarden,
         "breeze" => Boss::Tempest,
+        "evoker" => Boss::BriarPrior,
+        "wither_skeleton" => Boss::StormSentinel,
+        "drowned" => Boss::DrownedForeman,
         _ => return None,
     };
     let _ = parts.next()?;
@@ -188,6 +213,12 @@ pub fn drops(host: &mut dyn ServerHost, event: &mut LivingDropsEvent<'_>) -> boo
         drop.age = ItemDrop::UNLIMITED_LIFETIME;
         event.drops.push(drop);
     }
+    let mut loot = level.roll_loot(host, &crate::treasure::boss_table(biome), position, None, None)
+        .ok().flatten().unwrap_or_default();
+    loot.extend(crate::treasure::premium(biome, random, true));
+    for stack in loot {
+        event.drops.push(ItemDrop::new(stack, position, [0., 0.22, 0.], 10));
+    }
     if random & 1 == 0 {
         let index = (random.rotate_left(31) % DISCS.len() as u64) as usize;
         if let Ok(id) = Identifier::parse(DISCS[index])
@@ -209,6 +240,7 @@ pub fn defeated(host: &mut dyn ServerHost, event: &LivingDeathPostEvent<'_>) -> 
         }
         Boss::Underwarden => Some("moonhollow_boss"),
         Boss::Tempest => Some("roseveil_boss"),
+        Boss::BriarPrior | Boss::StormSentinel | Boss::DrownedForeman => None,
     };
     if let Some(name) = milestone
         && let Some(player) = host.players().server_players().into_iter()

@@ -1,6 +1,6 @@
 # Strangely Charming release context
 
-This is the public source repository for EvanderFox’s Strangely Charming. Version 1.0.3 is a patch release for the original Sunrise feature set. It keeps existing Gazetteer photos when a save acknowledgement reuses a filename. It uses EvanderFox’s ivy-cross artwork for the three existing gravestone IDs. Earlier Git tags retain the legacy Horizon versions.
+This is the public source repository for EvanderFox’s Strangely Charming. Version 1.0.4 rebalances treasure and hostile encounters across the five Outerlands biomes. It includes the 1.0.3 safeguard that keeps existing Gazetteer photos when a save acknowledgement reuses a filename. It uses EvanderFox’s ivy-cross artwork for the three existing gravestone IDs. Earlier Git tags retain the legacy Horizon versions.
 
 The native package starts at the repository root. Keep Cargo.toml, Cargo.lock and sunrise-mod.toml in sync. Native builds use the exact Sunrise commit from the manifest. The checked-in page.toml and page images describe the Sunrise Discover listing. Follow the [official publishing guide](https://playsunrise.net/docs/publish-a-mod).
 
