@@ -20,6 +20,6 @@ Press **V** to open a 3×3 crafting grid while carrying a Crafting Table, **midd
 
 Strangely Charming 1.0 targets [Sunrise Dev `ba1f24e`](https://github.com/sunrise-org/sunrise/releases/tag/dev-2026-11-26-ba1f24e) and Sunrise Launcher 1.3.11. Use the exact compatible build listed with the download.
 
-[Licensing and third-party credits](LICENSING.md) · [Report an issue](https://github.com/rewenx/strangely-charming/issues)
+[Licensing and third-party credits](LICENSING.md) · [Report an issue](https://github.com/evanderfox/strangely-charming/issues)
 
 Strangely Charming is unofficial. Generative AI assisted with the project.

@@ -7,7 +7,7 @@ Back in the Overworld, use the Kiln and Table Saw for building materials and per
 categories = ["adventure"]
 authors = ["EvanderFox"]
 homepage = "https://evander.wtf/sc/"
-issues = "https://github.com/rewenx/strangely-charming/issues"
+issues = "https://github.com/evanderfox/strangely-charming/issues"
 
 [[screenshots]]
 path = "page/runic-research.png"
