@@ -854,6 +854,43 @@ pub enum Request {
     Inscribe { glyph: u8 },
     Accept { kind: String, nonce: String },
 }
+// Journal packets use single-field feedback envelopes or a research snapshot.
+#[derive(Deserialize)]
+#[serde(crate = "mod_serde", rename_all = "snake_case")]
+enum ClientFeedback {
+    RecordedLocation { nonce: u64, id: String },
+    EditCapstone(crate::capstone_label::Caption),
+    CapstoneCaption(crate::capstone_label::Caption),
+    LearnedGlyphs(Vec<u8>),
+    RuneArrival(String),
+    Notice(String),
+    FrameErrors(crate::frame_builder::FrameErrors),
+    Frame(Option<crate::frame_builder::Plan>),
+    OpenResearch(mod_serde::de::IgnoredAny),
+    Import(mod_serde::de::IgnoredAny),
+    Portals(Vec<crate::portal_visuals::Window>),
+    Hint(crate::rune_hud::Hint),
+}
+
+impl ClientFeedback {
+    fn apply(self) {
+        match self {
+            Self::RecordedLocation { nonce, id } => crate::journal_photo::confirmed(nonce, &id),
+            Self::EditCapstone(caption) => crate::capstone_label::receive(caption),
+            Self::CapstoneCaption(caption) => crate::rune_hud::update_caption(caption),
+            Self::LearnedGlyphs(glyphs) => crate::journal_feedback::learned(glyphs),
+            Self::RuneArrival(message) => crate::journal_feedback::arrived(message),
+            Self::Notice(message) => crate::status_text::receive(message),
+            Self::FrameErrors(errors) => crate::frame_builder::receive_errors(errors),
+            Self::Frame(plan) => crate::frame_builder::receive(plan),
+            Self::OpenResearch(_) => crate::journal::open_research(),
+            Self::Import(_) => crate::journal::import_prompt(),
+            Self::Portals(windows) => crate::portal_visuals::receive(windows),
+            Self::Hint(hint) => crate::rune_hud::receive(hint),
+        }
+    }
+}
+
 struct ClientReceiver;
 impl IPayloadHandler for ClientReceiver {
     fn handle(
@@ -864,66 +901,9 @@ impl IPayloadHandler for ClientReceiver {
         if b.0.len() > 262144 {
             return Ok(());
         }
-        if let Ok(value) = mod_json::from_slice::<mod_json::Value>(&b.0) {
-            if let Some(recorded) = value.get("recorded_location") {
-                if let (Some(nonce), Some(id)) = (
-                    recorded.get("nonce").and_then(|value| value.as_u64()),
-                    recorded.get("id").and_then(|value| value.as_str()),
-                ) {
-                    crate::journal_photo::confirmed(nonce, id);
-                }
-                return Ok(());
-            }
-            if let Some(edit) = value.get("edit_capstone") {
-                if let Ok(caption) = mod_json::from_value(edit.clone()) {
-                    crate::capstone_label::receive(caption);
-                }
-                return Ok(());
-            }
-            if let Some(saved) = value.get("capstone_caption") {
-                if let Ok(caption) = mod_json::from_value(saved.clone()) {
-                    crate::rune_hud::update_caption(caption);
-                }
-                return Ok(());
-            }
-            if let Some(glyphs) = value.get("learned_glyphs") {
-                if let Ok(glyphs) = mod_json::from_value::<Vec<u8>>(glyphs.clone()) {
-                    crate::journal_feedback::learned(glyphs);
-                }
-                return Ok(());
-            }
-            if let Some(message) = value.get("rune_arrival").and_then(|v| v.as_str()) {
-                crate::journal_feedback::arrived(message.to_owned());
-                return Ok(());
-            }
-            if let Some(message) = value.get("notice").and_then(|v| v.as_str()) {
-                crate::status_text::receive(message.to_owned());
-                return Ok(());
-            }
-            if let Some(errors) = value.get("frame_errors") {
-                if let Ok(errors) = mod_json::from_value(errors.clone()) {
-                    crate::frame_builder::receive_errors(errors);
-                }
-                return Ok(());
-            }
-            if let Some(frame)=value.get("frame"){if let Ok(plan)=mod_json::from_value(frame.clone()){crate::frame_builder::receive(plan);}return Ok(());}
-            if value.get("open_research").is_some() {
-                crate::journal::open_research();
-                return Ok(());
-            }
-            if value.get("import").is_some(){crate::journal::import_prompt();return Ok(());}
-            if let Some(portals) = value.get("portals") {
-                if let Ok(w) = mod_json::from_value(portals.clone()) {
-                    crate::portal_visuals::receive(w);
-                }
-                return Ok(());
-            }
-            if let Some(hint) = value.get("hint") {
-                if let Ok(hint) = mod_json::from_value(hint.clone()) {
-                    crate::rune_hud::receive(hint);
-                }
-                return Ok(());
-            }
+        if let Ok(feedback) = mod_json::from_slice::<ClientFeedback>(&b.0) {
+            feedback.apply();
+            return Ok(());
         }
         let Ok(v) = mod_json::from_slice::<Snapshot>(&b.0) else {
             return Ok(());
@@ -936,6 +916,37 @@ impl IPayloadHandler for ClientReceiver {
         Ok(())
     }
 }
+#[cfg(test)]
+#[test]
+fn journal_feedback_decodes_the_existing_wire_format() {
+    let caption = r#"{"dimension":"minecraft:overworld","pos":[1,2,3],"glyph":5,"text":"Home"}"#;
+    let plan = r#"{"at":{},"base":[1,2,3],"axis":0,"reverse":false,"diagram":true}"#;
+    let hint = r#"{"cells":[],"dimension":"minecraft:overworld","glyph":null,"known":false,"title":"Unknown","biome":"plains","to":null}"#;
+    let packets = [
+        r#"{"recorded_location":{"nonce":42,"id":"0123456789abcdef"}}"#.to_owned(),
+        format!(r#"{{"edit_capstone":{caption}}}"#),
+        format!(r#"{{"capstone_caption":{caption}}}"#),
+        r#"{"learned_glyphs":[3,7]}"#.to_owned(),
+        r#"{"rune_arrival":"The wind feels strange here."}"#.to_owned(),
+        r#"{"notice":"Portal blocked."}"#.to_owned(),
+        r#"{"frame_errors":{"dimension":"minecraft:overworld","positions":[[1,2,3]]}}"#.to_owned(),
+        format!(r#"{{"frame":{plan}}}"#),
+        r#"{"frame":null}"#.to_owned(),
+        r#"{"open_research":true}"#.to_owned(),
+        r#"{"import":true}"#.to_owned(),
+        r#"{"portals":[]}"#.to_owned(),
+        format!(r#"{{"hint":{hint}}}"#),
+    ];
+    for packet in packets {
+        assert!(mod_json::from_str::<ClientFeedback>(&packet).is_ok(), "{packet}");
+    }
+    assert!(matches!(
+        mod_json::from_str::<ClientFeedback>(r#"{"frame":null}"#),
+        Ok(ClientFeedback::Frame(None))
+    ));
+    assert!(mod_json::from_str::<ClientFeedback>(r#"{"notice":{"message":"wrong type"}}"#).is_err());
+}
+
 pub fn register(r: &mut dyn Registrar) {
     r.payload_handlers().registrar("1").play_bidirectional(
         channel(),
