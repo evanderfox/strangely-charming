@@ -144,7 +144,7 @@ pub fn locate(h: &mut dyn ServerHost, player: PlayerRef) {
         for y in (min..min + height).rev() {
             if crate::terrain::RING.iter().any(|&(dx, dz)| {
                 level.block(h, [x + dx, y, z + dz]).is_some_and(|block| {
-                    block.id(h).owned_id().starts_with("strangely_charming:runestone_")
+                    circle_glyph(&block.id(h).owned_id()).is_some()
                 })
             }) {
                 p::msg(h, player, &format!("Rune circle near X {x}, Y {}, Z {z}.", y - 2));

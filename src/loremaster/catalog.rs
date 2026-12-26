@@ -66,7 +66,7 @@ pub static QUESTS: &[QuestDef] = &[
         [A("portal_to_nether", 1), A("portal_from_nether", 1)], 10, "minecraft:obsidian" => 8),
     quest!("roads_older_than_maps", "master", 5, "Roads Older Than Maps", "make successful pearl trips from 3 different Overworld rune circles. Each trip must land at a different destination.",
         [A("different_circle", 3)], 10, "strangely_charming:rune_pearl" => 4),
-    quest!("borrowed_experience", "master", 5, "Borrowed Experience", "store at least 100 XP points in a Totem of Experience, then sneak-use that same totem to release at least 100 XP points.",
+    quest!("borrowed_experience", "master", 5, "Borrowed Experience", "sneak-use a Totem of Experience to store at least 100 XP points, then use that same totem without sneaking to release at least 100 XP points.",
         [A("xp_banked", 100), A("xp_released", 100)], 10, "minecraft:experience_bottle" => 4),
     quest!("notes_from_the_rim", "master", 5, "Notes from the Rim", "create two Gazetteer entries in the End, one in End Highlands and one in End Midlands.",
         [A("record:minecraft:end_highlands", 1), A("record:minecraft:end_midlands", 1)], 11, "potion/slow_falling" => 2),

@@ -88,6 +88,14 @@ pub fn open(h: &mut dyn ServerHost, p: PlayerRef, _: Hand) {
         let _ = p.set_inventory_slot(h, slot, Some(stack));
     }
 }
+fn blank_compass(h: &dyn ServerHost, p: PlayerRef) -> Option<(u32, ItemStack)> {
+    p.inventory_slots(h)?.into_iter().find(|(_, stack)| {
+        stack.item().id(h).owned_id() == "minecraft:compass"
+            && !stack.components().is_some_and(|patch| {
+                patch.as_nbt().contains_key(&"minecraft:lodestone_tracker".into())
+            })
+    })
+}
 pub fn copy(h: &mut dyn ServerHost, p: PlayerRef, at: &Place, medium: &str) {
     if medium == crate::totems::RETURNING {
         crate::totems::journal_return(h, p, &at.dimension, at.pos);
@@ -98,13 +106,15 @@ pub fn copy(h: &mut dyn ServerHost, p: PlayerRef, at: &Place, medium: &str) {
     {
         return;
     }
+    if medium == "minecraft:compass" && blank_compass(h, p).is_none() {
+        p::msg(h, p, "You need a compass that isn't already set to a location.");
+        return;
+    }
     let ok = h.transaction(|h, _| {
         (|| -> Option<()> {
         if medium == "minecraft:compass" {
-            let (slot, mut s) = p
-                .inventory_slots(h)?
-                .into_iter()
-                .find(|(_, s)| s.item().id(h).owned_id() == medium)?;
+            let (slot, stack) = blank_compass(h, p)?;
+            let mut s = stack.clone().shrink(stack.count() - 1)?;
             let target: Compound = [
                 (
                     "dimension".into(),
@@ -129,7 +139,12 @@ pub fn copy(h: &mut dyn ServerHost, p: PlayerRef, at: &Place, medium: &str) {
                 .into(),
             )
             .ok()?;
-            p.set_inventory_slot(h, slot, Some(s)).ok()?;
+            if let Some(rest) = stack.shrink(1) {
+                p.set_inventory_slot(h, slot, Some(rest)).ok()?;
+                if p.give_stack(h, s).ok()?.is_some() { return None; }
+            } else {
+                p.set_inventory_slot(h, slot, Some(s)).ok()?;
+            }
             return Some(());
         }
         let id = if medium == "minecraft:paper" {

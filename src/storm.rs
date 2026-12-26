@@ -13,6 +13,9 @@ static RODS: Mutex<Vec<(LevelRef, [i32; 3], u64)>> = Mutex::new(Vec::new());
 static CHARGES: Mutex<BTreeMap<u128, Charge>> = Mutex::new(BTreeMap::new());
 static STATIC: OnceLock<EffectKey> = OnceLock::new();
 static SPARK: OnceLock<ParticleKey> = OnceLock::new();
+fn is_rod(id: &str) -> bool {
+    id.starts_with("minecraft:") && id.ends_with("lightning_rod")
+}
 pub fn register(r: &mut dyn Registrar) {
     STATIC.get_or_init(|| r.effect_key("strangely_charming:static"));
     SPARK.get_or_init(|| r.particle_key("minecraft:electric_spark"));
@@ -26,7 +29,7 @@ pub fn tick(h: &mut dyn ServerHost, tick: u64) {
             return true;
         }
         if l.block(h, q)
-            .is_some_and(|b| b.id(h).owned_id() == "minecraft:lightning_rod")
+            .is_some_and(|b| is_rod(&b.id(h).owned_id()))
         {
             l.block_tick(h, q);
         }
@@ -97,7 +100,7 @@ pub fn tick(h: &mut dyn ServerHost, tick: u64) {
                 let rod = l.lightning_target(h, pos).and_then(|q| {
                     let below = [q[0], q[1] - 1, q[2]];
                     l.block(h, below)
-                        .filter(|b| b.id(h).owned_id() == "minecraft:lightning_rod")
+                        .filter(|b| is_rod(&b.id(h).owned_id()))
                         .map(|_| below)
                 });
                 if let Some(q) = rod {
@@ -107,16 +110,10 @@ pub fn tick(h: &mut dyn ServerHost, tick: u64) {
                         true,
                     );
                     l.level_event(h, 3002, q, 1);
-                    let facing = l.block_property(h, q, "facing").unwrap_or("up".into());
-                    if let Some(state) = h.block_state_id(&format!(
-                        "minecraft:lightning_rod[facing={facing},powered=true]"
-                    )) {
-                        let _ = l.set_block(
-                            h,
-                            q,
-                            state,
-                            BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS,
-                        );
+                    if l.set_block_property(
+                        h, q, "powered", "true",
+                        BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS,
+                    ) == Ok(true) {
                         // The block's own scheduled tick restores its redstone state.
                         RODS.lock().unwrap().push((l, q, tick + 8));
                     }

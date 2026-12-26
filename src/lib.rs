@@ -312,6 +312,7 @@ impl Hooks for BriarFields {
         loremaster::reset();
         loremaster::tracking::start(h);
         legendary::prepare(h);
+        graves::load(h);
         dungeons::started(h);
     }
     fn player_teleported(&self, h: &mut dyn ServerHost, e: &mut PlayerTeleportedEvent<'_>) {
@@ -1324,6 +1325,7 @@ impl Hooks for BriarFields {
         loremaster::tick(h, e.context.tick.get());
         if e.context.tick.get() % 20 == 0 {
             config::sync(h);
+            graves::settle(h);
             graves::approach(h);
             gates::cleanup(h);
             ships::populate(h);

@@ -57,9 +57,24 @@ pub fn ice_aspect_snow_key() -> Option<BlockKey> {
 struct TemporarySnow;
 #[mod_api::sunrise_part]
 impl BlockPart for TemporarySnow {
+    fn on_place(&self, level: &mut dyn LevelWriteHost, event: &mut OnPlaceEvent) {
+        if event.state.block() != event.old_state.block() {
+            level.schedule_block_tick([event.pos.x, event.pos.y, event.pos.z], event.state.block(), 160);
+        }
+    }
+
+    /// Snow from 1.0.6 was saved without a scheduled tick, so it needs this to start melting.
+    fn random_tick(&self, level: &mut dyn LevelWriteHost, e: &mut RandomTickEvent) -> Flow {
+        level.schedule_block_tick([e.pos.x, e.pos.y, e.pos.z], e.state.block(), 160);
+        Flow::Cancel
+    }
+
     fn tick_block(&self, level: &mut dyn LevelWriteHost, e: &mut TickBlockEvent) -> Flow {
-        if let Some(air) = level.block_state_id("minecraft:air") {
-            level.set_block([e.pos.x, e.pos.y, e.pos.z], air,
+        let pos = [e.pos.x, e.pos.y, e.pos.z];
+        if level.block_state(pos).is_some_and(|state| state.block() == e.state.block())
+            && let Some(air) = level.block_state_id("minecraft:air")
+        {
+            level.set_block(pos, air,
                 BlockUpdateFlags::CLIENTS | BlockUpdateFlags::NEIGHBORS);
         }
         Flow::Cancel
@@ -432,7 +447,9 @@ fn frost(h: &mut dyn ServerHost, level: LevelRef, target: EntityRef, rank: i32, 
                     continue;
                 };
                 if block.id(h).owned_id() == "minecraft:water" {
-                    if level.set_block(h, pos, ice, updates) == Ok(true) {
+                    // Melting ice becomes a source, so flowing water must stay as it is.
+                    if level.block_property(h, pos, "level").as_deref() == Some("0")
+                        && level.set_block(h, pos, ice, updates) == Ok(true) {
                         // Start vanilla's ageing and melting schedule.
                         level.block_tick(h, pos);
                     }

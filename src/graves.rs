@@ -7,6 +7,9 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
+mod claims;
+pub use claims::{load, settle};
+
 pub const MODELS: [&str; 3] = [
     "strangely_charming:short_tombstone",
     "strangely_charming:ornate_tombstone",
@@ -14,6 +17,7 @@ pub const MODELS: [&str; 3] = [
 ];
 const PROTECTION_SECONDS: u64 = 2 * 60 * 60;
 const RECEIPTS: &str = "strangely_charming:grave_claims";
+const DEATH: &str = "strangely_charming:death";
 
 #[derive(Deserialize, Serialize)]
 #[serde(crate = "mod_serde")]
@@ -25,6 +29,14 @@ struct Grave {
     #[serde(default)]
     created: u64,
     items: Vec<(Option<u32>, Vec<u8>)>,
+}
+
+/// The last death, kept in player data so that quitting on the death screen does not lose it.
+#[derive(Default, Deserialize, Serialize)]
+#[serde(default, crate = "mod_serde")]
+struct Death {
+    from: Option<(crate::progression::Place, bool)>,
+    grave: Option<([i32; 3], String, String)>,
 }
 
 thread_local! {
@@ -49,15 +61,13 @@ fn file(host: &dyn ServerHost, level: LevelRef, [x, y, z]: [i32; 3]) -> Option<P
     )
 }
 
-fn save(path: &Path, grave: &Grave) -> std::io::Result<()> {
+fn save(path: &Path, value: &impl Serialize) -> std::io::Result<()> {
     std::fs::create_dir_all(path.parent().expect("grave folder"))?;
     let temporary = path.with_extension("pending");
-    let mut file = std::fs::OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .open(&temporary)?;
+    // A crash can leave this file behind. It must not block a later grave here.
+    let mut file = std::fs::File::create(&temporary)?;
     let result = (|| {
-        mod_json::to_writer(&mut file, grave)?;
+        mod_json::to_writer(&mut file, value)?;
         file.flush()?;
         file.sync_all()?;
         std::fs::rename(&temporary, path)
@@ -123,7 +133,37 @@ fn site(host: &dyn ServerHost, level: LevelRef, [x, y, z]: [i32; 3]) -> Option<[
     site
 }
 
-pub fn died(host: &dyn ServerHost, owner: u128) {
+fn persisted(host: &dyn ServerHost, player: PlayerRef) -> Compound {
+    match player.persistent_data(host).and_then(|root| root.get(&"PlayerPersisted".into())) {
+        Some(Tag::Compound(data)) => data.clone(),
+        _ => Compound::new(),
+    }
+}
+
+fn saved_death(persisted: &Compound) -> Option<Death> {
+    let Tag::String(text) = persisted.get(&DEATH.into())? else { return None };
+    mod_json::from_slice(text.to_string_lossy().as_bytes()).ok()
+}
+
+fn keep_death(host: &mut dyn ServerHost, player: PlayerRef, update: impl FnOnce(&mut Death)) {
+    let mut persisted = persisted(host, player);
+    let mut death = saved_death(&persisted).unwrap_or_default();
+    update(&mut death);
+    let Ok(text) = mod_json::to_string(&death) else { return };
+    persisted.insert(DEATH.into(), Tag::String(text.as_str().into()));
+    let _ = player.set_persistent_data_key(host, &"PlayerPersisted".into(), Some(&Tag::Compound(persisted)));
+}
+
+fn take_death(host: &mut dyn ServerHost, player: PlayerRef) -> Death {
+    let mut persisted = persisted(host, player);
+    let death = saved_death(&persisted).unwrap_or_default();
+    if persisted.remove(&DEATH.into()).is_some() {
+        let _ = player.set_persistent_data_key(host, &"PlayerPersisted".into(), Some(&Tag::Compound(persisted)));
+    }
+    death
+}
+
+pub fn died(host: &mut dyn ServerHost, owner: u128) {
     use crate::progression;
     let Some(player) = host.player(owner) else { return; };
     let Some(place) = progression::place(host, player) else { return; };
@@ -131,11 +171,13 @@ pub fn died(host: &dyn ServerHost, owner: u128) {
         Some(grave) => (grave.outside, true),
         None => (place, false),
     };
+    keep_death(host, player, |saved| saved.from = Some(death.clone()));
     DEATHS.with_borrow_mut(|deaths| deaths.insert(owner, death));
 }
 
 pub fn respawn(host: &mut dyn ServerHost, player: PlayerRef) {
-    let grave = LOCATIONS.with_borrow_mut(|sites| sites.remove(&player.uuid()));
+    let saved = take_death(host, player);
+    let grave = LOCATIONS.with_borrow_mut(|sites| sites.remove(&player.uuid())).or(saved.grave);
     if let Some(([x, y, z], dimension, _)) = &grave
         && player.level(host).is_some_and(|level| level.dimension_id() == dimension.as_str())
     {
@@ -145,7 +187,7 @@ pub fn respawn(host: &mut dyn ServerHost, player: PlayerRef) {
             Text::literal(format!("Your grave is in {place} at {x}, {y}, {z}.")),
         );
     }
-    if let Some((from, unknown_portal)) = DEATHS.with_borrow_mut(|deaths| deaths.remove(&player.uuid())) {
+    if let Some((from, unknown_portal)) = DEATHS.with_borrow_mut(|deaths| deaths.remove(&player.uuid())).or(saved.from) {
         if let Some(to) = crate::progression::place(host, player) {
             let waypoint = grave.map(|(pos, dimension, token)| crate::progression::GraveWaypoint {
                 at: crate::progression::Place { pos, dimension, name: "your grave".into(), ..Default::default() },
@@ -161,6 +203,7 @@ pub fn reset() {
     SLOTS.with_borrow_mut(|saved| *saved = None);
     LOCATIONS.with_borrow_mut(BTreeMap::clear);
     DEATHS.with_borrow_mut(BTreeMap::clear);
+    claims::reset();
 }
 
 pub fn capture(host: &mut dyn ServerHost, owner: u128, at: [f64; 3], items: &[ItemStack]) -> bool {
@@ -246,7 +289,9 @@ fn attempt_capture(
         eprintln!("Strangely Charming grave write: {error}");
         return None;
     }
-    LOCATIONS.with_borrow_mut(|sites| sites.insert(owner, (pos, level.dimension_id().to_owned(), grave.token)));
+    let location = (pos, level.dimension_id().to_owned(), grave.token);
+    keep_death(host, player, |saved| saved.grave = Some(location.clone()));
+    LOCATIONS.with_borrow_mut(|sites| sites.insert(owner, location));
     Some(())
 }
 
@@ -332,10 +377,16 @@ pub fn may_break(host: &dyn ServerHost, pos: [i32; 3]) -> bool {
 pub fn use_grave(host: &mut dyn ServerHost, player: PlayerRef, pos: [i32; 3]) -> bool {
     let Some(level) = player.level(host) else { return false };
     if !marker(host, level, pos) { return false; }
+    let Some(path) = file(host, level, pos) else { return false };
+    if !claims::ready(host, &path) {
+        player.action_bar(host, Text::literal("This grave is still protected."));
+        return true;
+    }
+    if !marker(host, level, pos) { return true; }
     let Some(grave) = read(host, level, pos) else { return false };
     if grave.owner != format!("{:032x}", player.uuid()) && protection(grave.created) != 0 {
         player.action_bar(host, Text::literal("This grave is still protected."));
-    } else if let Some(message) = claim(host, player, level, pos, grave) {
+    } else if let Some(message) = claim(host, player, level, pos, &path, grave) {
         player.action_bar(host, Text::literal(message));
     }
     true
@@ -349,22 +400,12 @@ fn clear_marker(host: &mut dyn ServerHost, level: LevelRef, pos: [i32; 3]) -> Re
     Ok(())
 }
 
-fn claim(host: &mut dyn ServerHost, player: PlayerRef, level: LevelRef, pos: [i32; 3], grave: Grave) -> Option<&'static str> {
-    let root = player.persistent_data(host);
-    let mut persisted = match root.and_then(|root| root.get(&"PlayerPersisted".into())).cloned() {
-        Some(Tag::Compound(data)) => data,
-        _ => Compound::new(),
-    };
-    let mut claims = match persisted
-        .remove(&RECEIPTS.into())
-        .or_else(|| root.and_then(|root| root.get(&RECEIPTS.into())).cloned())
-    {
-        Some(Tag::Compound(claims)) => claims,
-        _ => Compound::default(),
-    };
+fn claim(host: &mut dyn ServerHost, player: PlayerRef, level: LevelRef, pos: [i32; 3], path: &Path, grave: Grave) -> Option<&'static str> {
+    let mut persisted = persisted(host, player);
+    let mut claims = claims::receipts(host, player);
     if claims.contains_key(&grave.token.as_str().into()) {
         if clear_marker(host, level, pos).is_ok() {
-            if let Some(path) = file(host, level, pos) { let _ = std::fs::remove_file(path); }
+            let _ = std::fs::remove_file(path);
         }
         return None;
     }
@@ -403,6 +444,10 @@ fn claim(host: &mut dyn ServerHost, player: PlayerRef, level: LevelRef, pos: [i3
     }
     claims.insert(grave.token.as_str().into(), Tag::Byte(1));
     persisted.insert(RECEIPTS.into(), Tag::Compound(claims));
+    // The gear stays on disk until a later session finds the receipt in the player's save.
+    if !claims::begin(host, player, level, pos, path, &grave.token) {
+        return Some("Your gear is still in the grave.");
+    }
     let result: Result<(), TransactionError<()>> = host.transaction(|host, _| {
         for (slot, item) in gear {
             player
@@ -413,7 +458,6 @@ fn claim(host: &mut dyn ServerHost, player: PlayerRef, level: LevelRef, pos: [i3
         clear_marker(host, level, pos)
     });
     if result.is_ok() {
-        if let Some(path) = file(host, level, pos) { let _ = std::fs::remove_file(path); }
         if let Some(owner) = u128::from_str_radix(&grave.owner, 16).ok().and_then(|uuid| host.player(uuid)) {
             let latest = crate::progression::read(host, owner)
                 .and_then(|data| data.grave_waypoint).is_some_and(|waypoint| waypoint.token == grave.token);
@@ -427,6 +471,7 @@ fn claim(host: &mut dyn ServerHost, player: PlayerRef, level: LevelRef, pos: [i3
         }
         Some("You recovered the gear.")
     } else {
+        claims::cancel(path);
         Some("Your gear is still in the grave.")
     }
 }
