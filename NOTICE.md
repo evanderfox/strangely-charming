@@ -6,7 +6,7 @@ Player skin features use the project's Ears-compatible Rust decoder and geometry
 
 The release uses Evander’s original circuitry art and calcite textures. Native compilation uses the pinned Sunrise Dev and mixin builds. References to installed game resources are resolved at runtime. The build includes the MIT Lost Cities and Charmonium components. EvanderFox created the ivy-cross gravestone model and texture.
 
-The quest scroll sprites and feedback recordings added in 2.0.4 are original Strangely Charming artwork and audio supplied by Evander.
+The quest scroll sprites, wind streak and feedback recordings are original Strangely Charming artwork and audio, made by Evander or at Evander’s direction.
 
 The natural runestone body is derived from Sven Hjól’s MIT-licensed [Strange rune textures](https://github.com/svenhjol/Strange/tree/77f237c60344a20f4fc9c3b59c44b79ca129e87f/src/main/resources/assets/strange/textures/block). Strangely Charming adds the 3D glyph recesses and uses the installed stone texture for the caps.
 
